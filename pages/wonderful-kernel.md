@@ -25,7 +25,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 <img src="../assets/icons/pixel9.svg" alt="Google Pixel 9 series" width="72" height="72" loading="lazy">
 <span>
 <h3>Google Pixel 9 series</h3>
-<p>Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a · Tensor G4 · Linux 6.1.177 (GKI)</p>
+<p>Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a · Tensor G4 · Linux 6.1.177 (GKI) · Stock Pixel ROM</p>
 <span class="tags">
 <span class="tag">zumapro</span>
 <span class="tag info">Experimental</span>
@@ -37,7 +37,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 <img src="../assets/icons/exynos9810.svg" alt="Samsung Galaxy Note 9 and S9 series" width="72" height="72" loading="lazy">
 <span>
 <h3>Samsung Galaxy Note 9 / S9 / S9+</h3>
-<p>SM-N960F/N, SM-G960F/N, SM-G965F/N · Exynos 9810 · Linux 4.9.337</p>
+<p>SM-N960F/N, SM-G960F/N, SM-G965F/N · Exynos 9810 · Linux 4.9.337 · One UI ports</p>
 <span class="tags">
 <span class="tag">exynos9810</span>
 <span class="tag info">Experimental</span>
@@ -79,7 +79,7 @@ separately rather than shipping generic tweaks.
 
 <div class="card">
 <h3>Samsung Exynos 9810 (Note 9 / S9 / S9+)</h3>
-<p>Built on Linux 4.9.337 for One UI and One UI ports with EL2 virtualization enabled.</p>
+<p>Built on Linux 4.9.337 and optimized for One UI port ROMs with EL2 virtualization enabled.</p>
 <ul class="feature-list">
 <li><strong>EL2 KVM &amp; QEMU:</strong> Full ARM64 EL2 KVM with vhost-net/vsock, THP, BPF JIT, ARMv8.2 LSE atomics and tunable <code>halt_poll_ns</code>.</li>
 <li><strong>Live undervolting &amp; FV tables:</strong> Optional per-domain voltage margins and live frequency-voltage table control for CPU, GPU, MIF and INT.</li>
@@ -115,9 +115,12 @@ See the [Wonderful Kernel Manager](wonderful-manager.md) page for downloads and
 screenshots.
 
 <div class="notice">
-<strong>Galaxy A23 5G ROM notice:</strong> Wonderful Kernel for the Galaxy A23
-5G is made for <strong>stock One UI, GSIs and One UI ports only</strong>. Do not
-flash it on device-specific AOSP ROMs such as LineageOS: they will not boot.
+<strong>ROM compatibility notices:</strong>
+<ul>
+<li><strong>Google Pixel 9 series (<code>zumapro</code>):</strong> Optimized for <strong>stock Google Pixel ROM</strong>. Custom AOSP ROMs may work, but are not guaranteed.</li>
+<li><strong>Samsung Exynos 9810 (Note 9 / S9 / S9+):</strong> Optimized for <strong>One UI port ROMs</strong>. <strong>Stock One UI and AOSP ROMs may not work or may bootloop</strong> — you have been warned.</li>
+<li><strong>Samsung Galaxy A23 5G (<code>a23xq</code>):</strong> Made for <strong>stock One UI, GSIs and One UI ports only</strong>. Device-specific AOSP ROMs such as LineageOS will not boot.</li>
+</ul>
 </div>
 
 Want Wonderful Kernel on another phone?

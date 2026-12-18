@@ -45,7 +45,7 @@
       "name": "Google Pixel 9 series",
       "models": "Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a",
       "soc": "Google Tensor G4",
-      "firmware": "Android 17 (CP4A) / Android 16",
+      "firmware": "Stock Pixel ROM (Android 17 CP4A / Android 16; AOSP may work)",
       "kernel": "Linux 6.1.177 (GKI)",
       "status": "Experimental",
       "image": "assets/icons/pixel9.svg",
@@ -77,7 +77,7 @@
         "Boot-only pKVM ↔ nVHE toggle that keeps vendor_boot and dm-verity untouched",
         "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next + SUSFS + NoMount v23"
       ],
-      "notice": "Root your stock init_boot.img with KernelSU or KernelSU-Next first, then flash this AnyKernel3 zip with Wonderful Kernel Manager, Kernel Flasher or your root manager (AnyKernel3 kernel flash, not module install).",
+      "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Root your stock init_boot.img with KernelSU or KernelSU-Next first, then flash this AnyKernel3 zip with Wonderful Kernel Manager, Kernel Flasher or your root manager (AnyKernel3 kernel flash, not module install).",
       "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
     },
     {
@@ -85,7 +85,7 @@
       "name": "Samsung Galaxy Note 9 / S9 / S9+",
       "models": "SM-N960F/N, SM-G960F/N, SM-G965F/N",
       "soc": "Samsung Exynos 9810",
-      "firmware": "One UI & One UI ports",
+      "firmware": "One UI port ROMs only",
       "kernel": "Linux 4.9.337",
       "status": "Experimental",
       "image": "assets/icons/exynos9810.svg",
@@ -117,7 +117,7 @@
         "Hardware charge bypass/limits, Mali-G72 DVFS tuning and selectable Exynos TMU/IPA thermal modes",
         "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount included"
       ],
-      "notice": "Prebuilt zip currently targets Galaxy Note 9 (SM-N960F / crownlte) on One UI or One UI ports. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
+      "notice": "Optimized for One UI port ROMs (prebuilt zip currently targets Galaxy Note 9 SM-N960F / crownlte). Stock One UI and AOSP ROMs may not work or may bootloop — you have been warned. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
     },
     {
