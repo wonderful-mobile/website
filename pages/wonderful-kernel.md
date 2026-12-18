@@ -22,7 +22,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 
 <div class="card-grid">
 <a class="card device-card" href="@docs/wonderful-kernel/google-zumapro/">
-<img src="../assets/icons/pixel9.svg" alt="Google Pixel 9 series" width="72" height="72" loading="lazy">
+<img src="../assets/devices/zumapro.webp" alt="Google Pixel 9 series" width="72" height="72" loading="lazy">
 <span>
 <h3>Google Pixel 9 series</h3>
 <p>Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a · Tensor G4 · Linux 6.1.177 (GKI) · Stock Pixel ROM</p>
@@ -34,7 +34,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 </span>
 </a>
 <a class="card device-card" href="@docs/wonderful-kernel/samsung-exynos9810/">
-<img src="../assets/icons/exynos9810.svg" alt="Samsung Galaxy Note 9 and S9 series" width="72" height="72" loading="lazy">
+<img src="../assets/devices/exynos9810.webp" alt="Samsung Galaxy Note 9 and S9 series" width="72" height="72" loading="lazy">
 <span>
 <h3>Samsung Galaxy Note 9 / S9 / S9+</h3>
 <p>SM-N960F/N, SM-G960F/N, SM-G965F/N · Exynos 9810 · Linux 4.9.337 · One UI ports</p>
