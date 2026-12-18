@@ -23,7 +23,7 @@ description: Custom Android kernels for Google Pixel 9 series, Samsung Exynos 98
 <span>
 <h3>Wonderful Kernel Manager</h3>
 <p>Companion Android app for live telemetry, CPU/GPU/power tuning, KVM/iDroid mode, audited script modules and kernel flashing.</p>
-<span class="tags"><span class="tag info">v1.0.0-alpha.3</span><span class="tag">Android 10+</span></span>
+<span class="tags"><span class="tag info">v1.0.0-alpha.4</span><span class="tag">Android 10+</span></span>
 </span>
 </a>
 <a class="card item-card" href="tools/">

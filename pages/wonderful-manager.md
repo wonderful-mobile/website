@@ -12,7 +12,7 @@ superuser access.
 
 <div class="buttons">
 <a class="button accent" href="https://github.com/wonderful-mobile/wonderful_manager/releases/latest" target="_blank" rel="noopener">Download APK (GitHub)</a>
-<a class="button" href="https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.3.apk" target="_blank" rel="noopener">Direct mirror (v1.0.0-alpha.3)</a>
+<a class="button" href="https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.4.apk" target="_blank" rel="noopener">Direct mirror (v1.0.0-alpha.4)</a>
 <a class="button" href="@docs/wonderful-manager/">Manager docs</a>
 <a class="button" href="https://github.com/wonderful-mobile/wonderful_manager" target="_blank" rel="noopener">Source code</a>
 </div>
