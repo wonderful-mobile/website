@@ -77,7 +77,7 @@
         "Boot-only pKVM ↔ nVHE toggle that keeps vendor_boot and dm-verity untouched",
         "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next + SUSFS + NoMount v23"
       ],
-      "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Root your stock init_boot.img with KernelSU or KernelSU-Next first, then flash this AnyKernel3 zip with Wonderful Kernel Manager, Kernel Flasher or your root manager (AnyKernel3 kernel flash, not module install).",
+      "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Patch and flash stock init_boot.img with KernelSU or KernelSU-Next first, flash this AnyKernel3 zip (not as a module), then reboot to bootloader FIRST and restore stock init_boot.img via fastboot flash init_boot init_boot.img.",
       "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
     },
     {
