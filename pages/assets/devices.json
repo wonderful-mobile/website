@@ -1,0 +1,177 @@
+{
+  "roots": {
+    "none": {
+      "name": "No root",
+      "summary": "Plain Wonderful Kernel. You can still root it later with APatch.",
+      "variant": "Vanilla"
+    },
+    "ksun": {
+      "name": "KernelSU-Next",
+      "summary": "KernelSU fork with extra module features. Recommended default.",
+      "recommended": true,
+      "variant": "KernelSU-Next",
+      "logo": "assets/logos/kernelsu-next.webp",
+      "manager": "https://github.com/KernelSU-Next/KernelSU-Next/releases/tag/v3.4.2",
+      "manager_name": "KernelSU-Next manager v3.4.2"
+    },
+    "sukisu": {
+      "name": "SukiSU",
+      "summary": "KernelSU fork with SUSFS built in.",
+      "variant": "SukiSU",
+      "logo": "assets/logos/sukisu.svg",
+      "manager": "https://github.com/SukiSU-Nova/SukiSU-Nova/releases",
+      "manager_name": "SukiSU manager"
+    },
+    "bakasu": {
+      "name": "BakaSU",
+      "summary": "KernelSU fork with SUSFS built in. Needs the fewest kernel hooks.",
+      "variant": "BakaSU",
+      "logo": "assets/logos/bakasu.svg",
+      "manager": "https://github.com/Baka-SU/BakaSU/releases",
+      "manager_name": "BakaSU manager"
+    }
+  },
+  "susfs": {
+    "logo": "assets/logos/susfs.webp",
+    "module": "https://github.com/sidex15/susfs4ksu-module/releases"
+  },
+  "manager_app": {
+    "url": "https://github.com/wonderful-mobile/wonderful_manager/releases/latest",
+    "name": "Wonderful Kernel Manager (v1.0.0-alpha.2)"
+  },
+  "devices": [
+    {
+      "codename": "zumapro",
+      "name": "Google Pixel 9 series",
+      "models": "Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a",
+      "soc": "Google Tensor G4",
+      "firmware": "Android 17 (CP4A) / Android 16",
+      "kernel": "Linux 6.1.177 (GKI)",
+      "status": "Experimental",
+      "image": "assets/icons/pixel9.svg",
+      "docs": "wonderful-kernel/google-zumapro/",
+      "install_anchor": "#google-pixel-9",
+      "repo": "wonderful-mobile/android_kernel_google_zumapro",
+      "browse_url": "https://miyabi.mindhas403.dev/files/",
+      "roots": [
+        "ksun"
+      ],
+      "susfs": [
+        "ksun"
+      ],
+      "susfs_bundled": true,
+      "files": {
+        "KernelSU-Next-SUSFS": {
+          "filename": "Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip",
+          "url": "https://miyabi.mindhas403.dev/files/Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip"
+        }
+      },
+      "manager_support": {
+        "level": "full",
+        "label": "Manager: Full support",
+        "detail": "ECDSA P-256 signed build verification, root-only prctl supercall, live ODPM power rails, read-only ASV/ECT FV tables (voltage writes are locked by Tensor ACPM firmware), hardware bypass/wattage/voltage/stop charging, Mali-G715 DVFS & VM/iDroid mode, and boot-only pKVM ↔ nVHE toggle."
+      },
+      "optimizations": [
+        "Built from Android 17 (CP4A) Linux 6.1.177 Tensor G4 source with upstream GKI improvements",
+        "KVM/QEMU vhost (net, vsock, scsi), THP, io_uring, seccomp cache and iDroid/Mali-G715 DVFS optimizations",
+        "Boot-only pKVM ↔ nVHE toggle that keeps vendor_boot and dm-verity untouched",
+        "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next + SUSFS + NoMount v23"
+      ],
+      "notice": "Root your stock init_boot.img with KernelSU or KernelSU-Next first, then flash this AnyKernel3 zip with Wonderful Kernel Manager, Kernel Flasher or your root manager (AnyKernel3 kernel flash, not module install).",
+      "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
+    },
+    {
+      "codename": "exynos9810",
+      "name": "Samsung Galaxy Note 9 / S9 / S9+",
+      "models": "SM-N960F/N, SM-G960F/N, SM-G965F/N",
+      "soc": "Samsung Exynos 9810",
+      "firmware": "One UI & One UI ports",
+      "kernel": "Linux 4.9.337",
+      "status": "Experimental",
+      "image": "assets/icons/exynos9810.svg",
+      "docs": "wonderful-kernel/samsung-exynos9810/",
+      "install_anchor": "#samsung-exynos-9810",
+      "repo": "wonderful-mobile/android_kernel_samsung_exynos9810",
+      "browse_url": "https://miyabi.mindhas403.dev/files/",
+      "roots": [
+        "ksun"
+      ],
+      "susfs": [
+        "ksun"
+      ],
+      "susfs_bundled": true,
+      "files": {
+        "KernelSU-Next-SUSFS": {
+          "filename": "Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip",
+          "url": "https://miyabi.mindhas403.dev/files/Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip"
+        }
+      },
+      "manager_support": {
+        "level": "full",
+        "label": "Manager: Full support",
+        "detail": "ECDSA P-256 signed build verification, root-only prctl supercall, live CPU/GPU/MIF/INT undervolting & FV tables, hardware charge bypass & current limits, Mali-G72 DVFS, Exynos TMU/IPA thermal modes and EL2 KVM controls."
+      },
+      "optimizations": [
+        "Full EL2 KVM virtualization with vhost-net/vsock, THP, BPF JIT, ARMv8.2 LSE atomics and tunable halt_poll",
+        "Live per-domain undervolting and FV tables for CPU, GPU, MIF and INT",
+        "Hardware charge bypass/limits, Mali-G72 DVFS tuning and selectable Exynos TMU/IPA thermal modes",
+        "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount included"
+      ],
+      "notice": "Prebuilt zip currently targets Galaxy Note 9 (SM-N960F / crownlte) on One UI or One UI ports. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
+      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
+    },
+    {
+      "codename": "a23xq",
+      "name": "Samsung Galaxy A23 5G",
+      "models": "SM-A236B, SM-A236E",
+      "soc": "Snapdragon 695",
+      "firmware": "One UI 6, GSIs, One UI ports",
+      "kernel": "Linux 5.4 (QGKI)",
+      "status": "Beta",
+      "image": "https://dl.techtransthai.org/wonderful-mobile/devices/a23xq.webp",
+      "docs": "wonderful-kernel/samsung-a23xq/",
+      "install_anchor": "#samsung-galaxy-a23-5g",
+      "repo": "wonderful-mobile/android_kernel_samsung_a23xq",
+      "browse_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/latest",
+      "roots": [
+        "none",
+        "ksun",
+        "sukisu",
+        "bakasu"
+      ],
+      "susfs": [
+        "ksun",
+        "sukisu",
+        "bakasu"
+      ],
+      "files": {
+        "Vanilla": {
+          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222529-Vanilla.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222529-Vanilla.zip"
+        },
+        "KernelSU-Next": {
+          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222506-NEXT.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222506-NEXT.zip"
+        },
+        "KernelSU-Next-SUSFS": {
+          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222511-SuSFS.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222511-SuSFS.zip"
+        }
+      },
+      "manager_support": {
+        "level": "root",
+        "label": "Manager: Root-only",
+        "detail": "Supported via standard superuser / root mode (CPU/WALT governors, Adreno 619 KGSL GPU, ZRAM/MGLRU/I/O/TCP, script modules, per-app profiles and flasher). Wonderful's own P-256 build signing and prctl protocol are not enabled yet because on-device testing is paused while the maintainer's Galaxy A23 5G KG Guard is active."
+      },
+      "optimizations": [
+        "Compiled with Android Clang 12 at -O3 with ThinLTO, tuned for Cortex-A55/A78 while preserving Samsung's WALT scheduler",
+        "schedutil default governor, power-efficient workqueues, BBR + fq_codel networking and ZRAM LZ4/ZSTD with writeback",
+        "Samsung Knox hypervisor (uh, RKP, KDP), DEFEX, PROCA, FIVE and Knox NCM removed",
+        "Available as Vanilla or built-in KernelSU-Next, SukiSU or BakaSU, with optional SUSFS"
+      ],
+      "notice": "Made for stock One UI, GSIs and One UI ports. Do not use it on device-specific AOSP ROMs such as LineageOS: they will not boot.",
+      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing."
+    }
+  ],
+  "note_no_kernelsu": "Official KernelSU is not built into Linux 4.9 / 5.4 kernels because it dropped non-GKI and GKI 1.0 support. On Pixel 9 (GKI 6.1), you can still patch stock init_boot.img with KernelSU or KernelSU-Next before flashing Wonderful Kernel."
+}

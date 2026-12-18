@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Toolbox icon for "Tools and Patches", drawn in the GNOME/Adwaita style. -->
+  <path d="M44 34a10 10 0 0 1 10-10h20a10 10 0 0 1 10 10v8h-8v-8a2 2 0 0 0-2-2H54a2 2 0 0 0-2 2v8h-8z" fill="#5e5c64"/>
+  <rect x="12" y="44" width="104" height="68" rx="10" fill="#c01c28"/>
+  <rect x="12" y="40" width="104" height="66" rx="10" fill="#e01b24"/>
+  <rect x="12" y="62" width="104" height="8" fill="#a51d2d"/>
+  <rect x="54" y="56" width="20" height="20" rx="4" fill="#f6d32d"/>
+  <rect x="58" y="60" width="12" height="12" rx="2" fill="#e5a50a"/>
+  <path d="M22 40h84a10 10 0 0 1 10 10v2H12v-2a10 10 0 0 1 10-10z" fill="#ed333b"/>
+</svg>
