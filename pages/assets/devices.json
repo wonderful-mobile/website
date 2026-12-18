@@ -117,7 +117,7 @@
         "Hardware charge bypass/limits, Mali-G72 DVFS tuning and selectable Exynos TMU/IPA thermal modes",
         "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount included"
       ],
-      "notice": "Optimized for One UI port ROMs (prebuilt zip currently targets Galaxy Note 9 SM-N960F / crownlte). Stock One UI and AOSP ROMs may not work or may bootloop — you have been warned. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
+      "notice": "Optimized for One UI port ROMs (prebuilt zip currently targets Galaxy Note 9 SM-N960F / crownlte). Stock One UI and AOSP ROMs may not work or may bootloop. You have been warned. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
     },
     {

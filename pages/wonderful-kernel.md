@@ -109,7 +109,7 @@ page.
 |---|---|---|---|
 | **Google Pixel 9 series** (`zumapro`) | **Full support** | Signed build verification, root-only `prctl` supercall, ODPM power rails, ASV/ECT FV reader, hardware bypass/PPS charging, Mali-G715 DVFS &amp; VM/iDroid mode, pKVM &harr; nVHE toggle, CPU/ZRAM/I/O/TCP, script modules, per-app profiles, kernel flasher | Production Tensor G4 ACPM firmware hardware-locks voltage writes, so FV tables are read-only. |
 | **Samsung Exynos 9810** (`crownlte` / `star2lte` / `starlte`) | **Full support** | Signed build verification, root-only `prctl` supercall, live CPU/GPU/MIF/INT undervolting &amp; FV tables, hardware charge bypass &amp; limits, Mali-G72 &amp; Exynos TMU/IPA modes, EL2 KVM controls, script modules, per-app profiles | Live voltage margins are supported on Exynos 9810. |
-| **Samsung Galaxy A23 5G** (`a23xq`) | **Superuser / root only** | CPU frequencies/governors (`walt`/`schedutil`), Adreno 619 KGSL GPU &amp; throttling/adrenoboost, ZRAM/memory/I/O/TCP, stock charging controls, audited script modules, per-app profiles, CPU time-in-state, logs &amp; flasher | Does **not** include Wonderful's P-256 build signing or `prctl` protocol yet — on-device kernel testing is paused until the maintainer's A23 5G KG Guard returns to normal. |
+| **Samsung Galaxy A23 5G** (`a23xq`) | **Superuser / root only** | CPU frequencies/governors (`walt`/`schedutil`), Adreno 619 KGSL GPU &amp; throttling/adrenoboost, ZRAM/memory/I/O/TCP, stock charging controls, audited script modules, per-app profiles, CPU time-in-state, logs &amp; flasher | Does **not** include Wonderful's P-256 build signing or `prctl` protocol yet. On-device kernel testing is paused until the maintainer's A23 5G KG Guard returns to normal. |
 
 See the [Wonderful Kernel Manager](wonderful-manager.md) page for downloads and
 screenshots.
@@ -118,7 +118,7 @@ screenshots.
 <strong>ROM compatibility notices:</strong>
 <ul>
 <li><strong>Google Pixel 9 series (<code>zumapro</code>):</strong> Optimized for <strong>stock Google Pixel ROM</strong>. Custom AOSP ROMs may work, but are not guaranteed.</li>
-<li><strong>Samsung Exynos 9810 (Note 9 / S9 / S9+):</strong> Optimized for <strong>One UI port ROMs</strong>. <strong>Stock One UI and AOSP ROMs may not work or may bootloop</strong> — you have been warned.</li>
+<li><strong>Samsung Exynos 9810 (Note 9 / S9 / S9+):</strong> Optimized for <strong>One UI port ROMs</strong>. <strong>Stock One UI and AOSP ROMs may not work or may bootloop.</strong> You have been warned.</li>
 <li><strong>Samsung Galaxy A23 5G (<code>a23xq</code>):</strong> Made for <strong>stock One UI, GSIs and One UI ports only</strong>. Device-specific AOSP ROMs such as LineageOS will not boot.</li>
 </ul>
 </div>

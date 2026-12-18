@@ -15,7 +15,7 @@ description: Custom Android kernels for Google Pixel 9 series, Samsung Exynos 98
 <span>
 <h3>Wonderful Kernel</h3>
 <p>Custom kernels built from upstream and OEM sources, tuned per device for responsiveness, virtualization, battery and optional root.</p>
-<span class="tags"><span class="tag beta">3 devices</span><span class="tag">Pixel 9 · Exynos 9810 · A23 5G</span></span>
+<span class="tags"><span class="tag beta">Beta</span><span class="tag">3 devices</span></span>
 </span>
 </a>
 <a class="card item-card" href="wonderful-manager/">

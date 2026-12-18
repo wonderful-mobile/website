@@ -1,5 +1,5 @@
 ---
-description: Companion Android app for Wonderful Kernel and rooted Android devices — live telemetry, CPU/GPU/power tuning, KVM/iDroid mode, audited script modules and kernel flashing.
+description: Companion Android app for Wonderful Kernel and rooted Android devices, with live telemetry, CPU/GPU/power tuning, KVM/iDroid mode, audited script modules and kernel flashing.
 ---
 
 # Wonderful Kernel Manager
@@ -35,7 +35,7 @@ superuser access.
 | **Google Pixel 9 series** (`zumapro`) | **Full Wonderful support** | ECDSA P-256 signed build badge, root-only `prctl` supercall, live ODPM power rails, read-only ASV/ECT FV tables, hardware bypass/wattage/voltage/stop charging, Mali-G715 DVFS &amp; VM/iDroid mode, boot-only pKVM &harr; nVHE toggle, thermal controls, CPU/ZRAM/I/O/TCP, script modules, per-app profiles and flasher. |
 | **Samsung Exynos 9810** (Note 9 / S9 / S9+) | **Full Wonderful support** | ECDSA P-256 signed build badge, root-only `prctl` supercall, live CPU/GPU/MIF/INT undervolting &amp; FV tables, hardware charge bypass &amp; limits, Mali-G72 DVFS, Exynos TMU/IPA thermal modes, EL2 KVM tuning, script modules, per-app profiles and flasher. |
 | **Samsung Galaxy A23 5G** (`a23xq`) | **Superuser / root only** | CPU cluster frequencies &amp; governors (`walt`/`schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling, adrenoboost, clocks), ZRAM/MGLRU/I/O/TCP, stock charging toggles, audited script modules, per-app profiles, CPU time-in-state, wakeup sources, log viewer and kernel flasher. Wonderful's own P-256 signing and `prctl` protocol are not enabled yet while KG Guard blocks on-device testing. |
-| **Other rooted Android phones** | **Superuser / root only** | Standard sysfs tuning across Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` devices — no Wonderful Kernel required. |
+| **Other rooted Android phones** | **Superuser / root only** | Standard sysfs tuning across Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` devices. No Wonderful Kernel required. |
 
 <div class="notice">
 <strong>Why Galaxy A23 5G is root-only right now:</strong> Wonderful Kernel
