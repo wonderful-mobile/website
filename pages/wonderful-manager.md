@@ -12,7 +12,7 @@ superuser access.
 
 <div class="buttons">
 <a class="button accent" href="https://github.com/wonderful-mobile/wonderful_manager/releases/latest" target="_blank" rel="noopener">Download APK (GitHub)</a>
-<a class="button" href="https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.2.apk" target="_blank" rel="noopener">Direct mirror (v1.0.0-alpha.2)</a>
+<a class="button" href="https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.3.apk" target="_blank" rel="noopener">Direct mirror (v1.0.0-alpha.3)</a>
 <a class="button" href="@docs/wonderful-manager/">Manager docs</a>
 <a class="button" href="https://github.com/wonderful-mobile/wonderful_manager" target="_blank" rel="noopener">Source code</a>
 </div>
@@ -70,7 +70,7 @@ that works via standard root sysfs works on A23 5G today.
 <p>Sync optimization scripts or JSON profiles from GitHub/GitLab/raw URLs or local files with static security auditing, explicit source/risk warnings, SHA-256 verification on boot and screen-aware per-app profiles.</p>
 </div>
 <div class="card">
-<h3>Built-in flasher &amp; updater</h3>
-<p>Flash AnyKernel3 zips or boot images, verify ECDSA P-256 kernel build signatures, check GitHub Releases with SHA-256 verification and toggle tuning from Quick Settings tiles.</p>
+<h3>Built-in A/B flasher &amp; updater</h3>
+<p>Flash AnyKernel3 zips to the active slot or <strong>inactive A/B slot (After OTA)</strong> without a PC/fastboot, back up either slot's boot partitions, verify ECDSA P-256 kernel signatures and check GitHub Releases with SHA-256 verification.</p>
 </div>
 </div>
