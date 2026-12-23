@@ -1,0 +1,12 @@
+when:
+  - branch: main
+    event: push
+
+steps:
+  - name: deploy
+    image: alpine
+    commands:
+      - apk add mkdocs py3-pymdown-extensions
+      - mkdocs build -d /mnt/caddy-sites/wonderful-mobile.techtransthai.org/
+    volumes:
+      - /home/yanagi/caddy-sites:/mnt/caddy-sites
