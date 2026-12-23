@@ -83,6 +83,7 @@
         "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next v3.4.2 + SUSFS + NoMount v23 (or Vanilla)"
       ],
       "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Patch and flash stock init_boot.img with KernelSU or KernelSU-Next first, flash this AnyKernel3 zip (not as a module), then reboot to bootloader FIRST and restore stock init_boot.img via fastboot flash init_boot init_boot.img.",
+      "root_note": "Pixel 9 builds use built-in KernelSU-Next rather than external LKM modules so stock vendor_dlkm and dm-verity stay untouched. Restore stock init_boot.img after flashing, or pick No root (Vanilla) if you prefer APatch.",
       "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
     },
     {
@@ -196,6 +197,7 @@
         "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount (Beta) plus Vanilla and Experimental SukiSU / BakaSU"
       ],
       "notice": "Optimized for One UI port ROMs (prebuilt zips cover international F models: SM-N960F, SM-G965F, SM-G960F; Korean N models can be compiled with --region kor). Stock One UI and AOSP ROMs may not work or may bootloop. You have been warned.",
+      "root_note": "Official KernelSU dropped non-GKI (Linux 4.9) support, so Exynos 9810 ships built-in KernelSU-Next (recommended) and experimental SukiSU / BakaSU builds instead.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
     },
     {
@@ -268,8 +270,8 @@
         "Beta builds for Vanilla, KernelSU-Next and KernelSU-Next-SUSFS (v3.4.2), plus Experimental SukiSU (v3.0.0) and BakaSU (v1.0.0)"
       ],
       "notice": "Made for stock One UI, GSIs and One UI ports. Do not use it on device-specific AOSP ROMs such as LineageOS: they will not boot.",
+      "root_note": "Official KernelSU dropped GKI 1.0 (Linux 5.4) support, so Galaxy A23 5G ships built-in KernelSU-Next (recommended) and experimental SukiSU / BakaSU builds instead.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing."
     }
-  ],
-  "note_no_kernelsu": "Official KernelSU is not built into Linux 4.9 / 5.4 kernels because it dropped non-GKI and GKI 1.0 support. On Pixel 9 (GKI 6.1), Wonderful Kernel uses built-in root (CONFIG_INTEGRATE_MODULES=y), so restore stock init_boot.img after flashing."
+  ]
 }

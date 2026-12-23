@@ -151,7 +151,7 @@
             },
           });
         })),
-      data.note_no_kernelsu ? el("p", { class: "help" }, data.note_no_kernelsu) : null,
+      (d.root_note || data.note_no_kernelsu) ? el("p", { class: "help" }, d.root_note || data.note_no_kernelsu) : null,
       nav(state.root !== null));
   }
 
