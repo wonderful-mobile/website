@@ -204,16 +204,20 @@
       "models": "SM-A236B, SM-A236E",
       "soc": "Snapdragon 695",
       "firmware": "One UI 6, GSIs, One UI ports",
-      "kernel": "Linux 5.4 (QGKI)",
+      "kernel": "Linux 5.4.254 (QGKI)",
       "status": "Beta",
       "image": "https://dl.techtransthai.org/wonderful-mobile/devices/a23xq.webp",
       "docs": "wonderful-kernel/samsung-a23xq/",
       "install_anchor": "#samsung-galaxy-a23-5g",
       "repo": "wonderful-mobile/android_kernel_samsung_a23xq",
-      "browse_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/latest",
+      "browse_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/tag/v0.9.0",
       "roots": [
         "none",
         "ksun",
+        "sukisu",
+        "bakasu"
+      ],
+      "experimental_roots": [
         "sukisu",
         "bakasu"
       ],
@@ -224,28 +228,44 @@
       ],
       "files": {
         "Vanilla": {
-          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222529-Vanilla.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222529-Vanilla.zip"
+          "filename": "Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip"
         },
         "KernelSU-Next": {
-          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222506-NEXT.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222506-NEXT.zip"
+          "filename": "Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip"
         },
         "KernelSU-Next-SUSFS": {
-          "filename": "AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222511-SuSFS.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.8/AnyKernel3-Wonderful-0.8-a23xq-7ebe45bb9-20260129222511-SuSFS.zip"
+          "filename": "Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip"
+        },
+        "SukiSU": {
+          "filename": "Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip"
+        },
+        "SukiSU-SUSFS": {
+          "filename": "Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip"
+        },
+        "BakaSU": {
+          "filename": "Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip"
+        },
+        "BakaSU-SUSFS": {
+          "filename": "Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip"
         }
       },
       "manager_support": {
-        "level": "root",
-        "label": "Manager: Root-only",
-        "detail": "Supported via standard superuser / root mode (CPU/WALT governors, Adreno 619 KGSL GPU, ZRAM/MGLRU/I/O/TCP, script modules, per-app profiles and flasher). Wonderful's own P-256 build signing and prctl protocol are not enabled yet because on-device testing is paused while the maintainer's Galaxy A23 5G KG Guard is active."
+        "level": "full",
+        "label": "Manager: Full support",
+        "detail": "ECDSA P-256 signed build verification (v0.9.0+), root-only prctl supercall, CPU/WALT governors, Adreno 619 KGSL GPU, ZRAM/MGLRU/I/O/BBRv3, stock charging toggles, audited script modules, per-app profiles and flasher."
       },
       "optimizations": [
         "Compiled with Android Clang 12 at -O3 with ThinLTO, tuned for Cortex-A55/A78 while preserving Samsung's WALT scheduler",
-        "schedutil default governor, power-efficient workqueues, BBR + fq_codel networking and ZRAM LZ4/ZSTD with writeback",
-        "Samsung Knox hypervisor (uh, RKP, KDP), DEFEX, PROCA, FIVE and Knox NCM removed",
-        "Available as Vanilla or built-in KernelSU-Next, SukiSU or BakaSU, with optional SUSFS"
+        "Multi-Gen LRU (MGLRU) enabled by default, TCP BBRv3 + fq_codel networking, ZRAM LZ4/ZSTD with writeback and NoMount v2.3.1",
+        "Samsung Knox hypervisor (uh, RKP, KDP), DEFEX, PROCA, FIVE and Knox NCM removed; ECDSA P-256 signed prctl metadata",
+        "Beta builds for Vanilla, KernelSU-Next and KernelSU-Next-SUSFS (v3.4.2), plus Experimental SukiSU (v3.0.0) and BakaSU (v1.0.0)"
       ],
       "notice": "Made for stock One UI, GSIs and One UI ports. Do not use it on device-specific AOSP ROMs such as LineageOS: they will not boot.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing."

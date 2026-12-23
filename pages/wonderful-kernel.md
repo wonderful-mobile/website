@@ -52,8 +52,8 @@ hardware and its **Wonderful Kernel Manager** support level.
 <p>SM-A236B, SM-A236E (any a23xq) · Snapdragon 695 · Linux 5.4 (QGKI)</p>
 <span class="tags">
 <span class="tag">a23xq</span>
-<span class="tag beta">Beta</span>
-<span class="tag warn">Manager: Root-only</span>
+<span class="tag beta">Beta (v0.9.0)</span>
+<span class="tag beta">Manager: Full support</span>
 </span>
 </span>
 </a>
@@ -93,9 +93,9 @@ separately rather than shipping generic tweaks.
 <p>Built from Samsung's One UI 6 Linux 5.4 source while keeping stock vendor modules working.</p>
 <ul class="feature-list">
 <li><strong>Compiler &amp; CPU tuning:</strong> Compiled with Android Clang 12 at <code>-O3</code> with ThinLTO, tuned for Cortex-A55/A78 while keeping Samsung's WALT scheduler and boost settings.</li>
-<li><strong>Battery, memory &amp; networking:</strong> <code>schedutil</code> default governor, power-efficient workqueues, BBR + <code>fq_codel</code>, ZRAM LZ4/ZSTD with writeback and extra I/O schedulers (Kyber, BFQ, mq-deadline).</li>
-<li><strong>Samsung Knox removed:</strong> Knox hypervisor (uh, RKP, KDP), DEFEX, PROCA, FIVE and Knox network monitoring switched off for root and less background work.</li>
-<li><strong>Flexible root variants:</strong> Vanilla (APatch-ready) or built-in KernelSU-Next, SukiSU or BakaSU, each with or without SUSFS.</li>
+<li><strong>Memory, networking &amp; NoMount:</strong> Multi-Gen LRU (MGLRU) enabled by default, TCP BBRv3 + <code>fq_codel</code>, ZRAM LZ4/ZSTD with writeback, NoMount v2.3.1 and extra I/O schedulers (Kyber, BFQ, mq-deadline).</li>
+<li><strong>Samsung Knox removed &amp; signed protocol:</strong> Knox hypervisor (uh, RKP, KDP), DEFEX, PROCA, FIVE and Knox network monitoring switched off; root-only <code>prctl</code> supercall and ECDSA P-256 signed metadata.</li>
+<li><strong>Flexible root variants:</strong> Beta builds for Vanilla (APatch-ready), KernelSU-Next and KernelSU-Next-SUSFS, plus Experimental SukiSU and BakaSU variants.</li>
 </ul>
 </div>
 </div>
@@ -109,7 +109,7 @@ page.
 |---|---|---|---|
 | **Google Pixel 9 series** (`zumapro`) | **Full support** | Signed build verification, root-only `prctl` supercall, ODPM power rails, ASV/ECT FV reader, hardware bypass/PPS charging, Mali-G715 DVFS &amp; VM/iDroid mode, pKVM &harr; nVHE toggle, CPU/ZRAM/I/O/TCP, script modules, per-app profiles, kernel flasher | Production Tensor G4 ACPM firmware hardware-locks voltage writes, so FV tables are read-only. |
 | **Samsung Exynos 9810** (`crownlte` / `star2lte` / `starlte`) | **Full support** | Signed build verification, root-only `prctl` supercall, live CPU/GPU/MIF/INT undervolting &amp; FV tables, hardware charge bypass &amp; limits, Mali-G72 &amp; Exynos TMU/IPA modes, EL2 KVM controls, script modules, per-app profiles | Live voltage margins are supported on Exynos 9810. |
-| **Samsung Galaxy A23 5G** (`a23xq`) | **Superuser / root only** | CPU frequencies/governors (`walt`/`schedutil`), Adreno 619 KGSL GPU &amp; throttling/adrenoboost, ZRAM/memory/I/O/TCP, stock charging controls, audited script modules, per-app profiles, CPU time-in-state, logs &amp; flasher | Does **not** include Wonderful's P-256 build signing or `prctl` protocol yet. On-device kernel testing is paused until the maintainer's A23 5G KG Guard returns to normal. |
+| **Samsung Galaxy A23 5G** (`a23xq`) | **Full support** | Signed build verification (`v0.9.0+`), root-only `prctl` supercall, CPU frequencies/governors (`walt`/`schedutil`), Adreno 619 KGSL GPU &amp; throttling/adrenoboost, ZRAM/MGLRU/I/O/BBRv3, stock charging controls, audited script modules, per-app profiles, CPU time-in-state, logs &amp; flasher | Full signed Wonderful protocol + Adreno KGSL controls. |
 
 See the [Wonderful Kernel Manager](wonderful-manager.md) page for downloads and
 screenshots.
@@ -138,11 +138,11 @@ SUSFS or NoMount:
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/sukisu.svg" alt="SukiSU logo" width="48" height="48">
-<span><h3>SukiSU</h3><p>KernelSU fork with SUSFS built in (SukiSU-Nova v3.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and on Galaxy A23 5G.</p></span>
+<span><h3>SukiSU</h3><p>KernelSU fork with SUSFS built in (SukiSU-Nova v3.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and Galaxy A23 5G.</p></span>
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/bakasu.svg" alt="BakaSU logo" width="48" height="48">
-<span><h3>BakaSU</h3><p>KernelSU fork with SUSFS built in and minimal kernel hooks (BakaSU v1.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and on Galaxy A23 5G.</p></span>
+<span><h3>BakaSU</h3><p>KernelSU fork with SUSFS built in and minimal kernel hooks (BakaSU v1.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and Galaxy A23 5G.</p></span>
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/susfs.webp" alt="SUSFS logo" width="48" height="48">

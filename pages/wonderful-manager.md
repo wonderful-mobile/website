@@ -6,9 +6,8 @@ description: Companion Android app for Wonderful Kernel and rooted Android devic
 
 **Wonderful Kernel Manager** is our open-source Android companion app for
 monitoring, tuning and flashing kernels. It pairs directly with Wonderful Kernel
-on Pixel 9 and Exynos 9810 via our signed protocol, and also works on **Samsung
-Galaxy A23 5G** and other **rooted non-Wonderful kernels** using standard
-superuser access.
+on Pixel 9, Exynos 9810 and Galaxy A23 5G (`v0.9.0+`) via our signed `prctl`
+protocol, and also works on other **rooted or Shizuku-enabled Android devices**.
 
 <div class="buttons">
 <a class="button accent" href="https://github.com/wonderful-mobile/wonderful_manager/releases/download/v1.0.0-beta1/Wonderful_Kernel_Manager_v1.0.0-beta1.apk" target="_blank" rel="noopener">Download APK (v1.0.0-beta1)</a>
@@ -42,17 +41,8 @@ place.
 |---|---|---|
 | **Google Pixel 9 series** (`zumapro`) | **Full Wonderful support** | ECDSA P-256 signed build badge, root-only `prctl` supercall, live ODPM power rails, read-only ASV/ECT FV tables, hardware bypass/wattage/voltage/stop charging, Mali-G715 DVFS &amp; VM/iDroid mode, boot-only pKVM &harr; nVHE toggle, thermal controls, CPU/ZRAM/I/O/TCP, script modules, per-app profiles and flasher. |
 | **Samsung Exynos 9810** (Note 9 / S9 / S9+) | **Full Wonderful support** | ECDSA P-256 signed build badge, root-only `prctl` supercall, live CPU/GPU/MIF/INT undervolting &amp; FV tables, hardware charge bypass &amp; limits, Mali-G72 DVFS, Exynos TMU/IPA thermal modes, EL2 KVM tuning, script modules, per-app profiles and flasher. |
-| **Samsung Galaxy A23 5G** (`a23xq`) | **Superuser / root only** | CPU cluster frequencies &amp; governors (`walt`/`schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling, adrenoboost, clocks), ZRAM/MGLRU/I/O/TCP, stock charging toggles, audited script modules, per-app profiles, CPU time-in-state, wakeup sources, log viewer and kernel flasher. Wonderful's own P-256 signing and `prctl` protocol are not enabled yet while KG Guard blocks on-device testing. |
-| **Other rooted Android phones** | **Superuser / root only** | Standard sysfs tuning across Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` devices. No Wonderful Kernel required. |
-
-<div class="notice">
-<strong>Why Galaxy A23 5G is root-only right now:</strong> Wonderful Kernel
-Manager communicates with Pixel 9 and Exynos 9810 kernels through a signed
-<code>build_info</code> block and root-only <code>prctl</code> interface. That
-protocol has not been ported to <code>a23xq</code> yet because on-device testing
-is paused while the maintainer's Galaxy A23 5G KG Guard is active. Everything
-that works via standard root sysfs works on A23 5G today.
-</div>
+| **Samsung Galaxy A23 5G** (`a23xq`) | **Full Wonderful support** | ECDSA P-256 signed build badge (`v0.9.0+`), root-only `prctl` supercall, CPU cluster frequencies &amp; governors (`walt`/`schedutil`), Adreno 619 KGSL GPU (`devfreq`, throttling, adrenoboost, clocks), ZRAM/MGLRU/I/O/BBRv3, stock charging toggles, audited script modules, per-app profiles, CPU time-in-state, wakeup sources, log viewer and kernel flasher. |
+| **Other Android phones** | **Superuser / root or Shizuku** | Standard sysfs tuning across Snapdragon (Adreno KGSL / WALT), Mali/Exynos/Tensor and generic `devfreq` devices (Root or Shizuku Root), plus `logcat`, process control, refresh-rate/animation overrides and richer telemetry via Shizuku ADB mode. |
 
 ## Highlights
 

@@ -1,0 +1,8 @@
+{
+  "version": "0.9.0",
+  "channel": "beta",
+  "device": "a23xq",
+  "changelog": "Wonderful Kernel v0.9.0 (Beta) for Samsung Galaxy A23 5G (Snapdragon 695, Linux 5.4.254): TCP BBRv3 default, Multi-Gen LRU (MGLRU), NoMount v2.3.1, root-only prctl supercall + ECDSA P-256 signed build_info, KernelSU-Next v3.4.2 + SUSFS v2.4.0.",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip",
+  "sha256": "e79066f6117d24ba93feba7326399df6e8544758e9f050d6af109ecd1f88c997"
+}
