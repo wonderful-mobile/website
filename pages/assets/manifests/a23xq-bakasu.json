@@ -1,0 +1,8 @@
+{
+  "version": "0.9.0",
+  "channel": "experimental",
+  "device": "a23xq",
+  "changelog": "Experimental BakaSU v1.0.0 (UAPI v7) build for Galaxy A23 5G (a23xq, Linux 5.4.254): BBRv3, MGLRU, NoMount v2.3.1, signed prctl build_info.",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip",
+  "sha256": "1897b5b507270d1501cf5d485f40f3ac3347975d089c247bb033ba774d713bd0"
+}

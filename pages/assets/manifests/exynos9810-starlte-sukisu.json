@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0-beta1",
+  "channel": "experimental",
+  "device": "starlte",
+  "changelog": "Experimental SukiSU-Nova v3.0.0 (UAPI v6) + SUSFS v2.4.0 + NoMount v2.3.1 build for Galaxy S9 (SM-G960F, Exynos 9810, Linux 4.9.337).",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+  "sha256": "01a9a0a33d2744872182eb82cfc3d59f5079467ac9bc8316f82430065046d317"
+}

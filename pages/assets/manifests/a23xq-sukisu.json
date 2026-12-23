@@ -1,0 +1,8 @@
+{
+  "version": "0.9.0",
+  "channel": "experimental",
+  "device": "a23xq",
+  "changelog": "Experimental SukiSU-Nova v3.0.0 (UAPI v6) build for Galaxy A23 5G (a23xq, Linux 5.4.254): BBRv3, MGLRU, NoMount v2.3.1, signed prctl build_info.",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip",
+  "sha256": "fb6ac1c05435a813fbb4fdf0adf335400fd11f59b11a3ad1a914a959cde19afd"
+}
