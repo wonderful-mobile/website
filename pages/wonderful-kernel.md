@@ -28,7 +28,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 <p>Pixel 9, 9 Pro, 9 Pro XL, 9 Pro Fold, 9a · Tensor G4 · Linux 6.1.177 (GKI) · Stock Pixel ROM</p>
 <span class="tags">
 <span class="tag">zumapro</span>
-<span class="tag info">Experimental</span>
+<span class="tag beta">Beta (v1.0.0-beta1)</span>
 <span class="tag beta">Manager: Full support</span>
 </span>
 </span>
@@ -40,7 +40,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 <p>SM-N960F/N, SM-G960F/N, SM-G965F/N · Exynos 9810 · Linux 4.9.337 · One UI ports</p>
 <span class="tags">
 <span class="tag">exynos9810</span>
-<span class="tag info">Experimental</span>
+<span class="tag beta">Beta (v1.0.0-beta1)</span>
 <span class="tag beta">Manager: Full support</span>
 </span>
 </span>
@@ -138,18 +138,18 @@ SUSFS or NoMount:
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/sukisu.svg" alt="SukiSU logo" width="48" height="48">
-<span><h3>SukiSU</h3><p>KernelSU fork with SUSFS built in. Offered for Galaxy A23 5G.</p></span>
+<span><h3>SukiSU</h3><p>KernelSU fork with SUSFS built in (SukiSU-Nova v3.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and on Galaxy A23 5G.</p></span>
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/bakasu.svg" alt="BakaSU logo" width="48" height="48">
-<span><h3>BakaSU</h3><p>KernelSU fork with SUSFS built in and minimal kernel hooks. Offered for Galaxy A23 5G.</p></span>
+<span><h3>BakaSU</h3><p>KernelSU fork with SUSFS built in and minimal kernel hooks (BakaSU v1.0.0). Offered as an <strong>experimental</strong> variant on Exynos 9810 and on Galaxy A23 5G.</p></span>
 </div>
 <div class="card logo-row">
 <img src="../assets/logos/susfs.webp" alt="SUSFS logo" width="48" height="48">
-<span><h3>+ SUSFS</h3><p>Hides root and mounts from apps that block rooted phones. Optional on A23 5G, bundled on current Pixel 9 and Exynos 9810 builds.</p></span>
+<span><h3>+ SUSFS</h3><p>Hides root and mounts from apps that block rooted phones. Optional on A23 5G, bundled with NoMount on Pixel 9 and Exynos 9810 root builds.</p></span>
 </div>
 </div>
 
-There is also a **Vanilla** variant without root for Galaxy A23 5G. Comparison
+There is also a **Vanilla** variant without root on all three devices. Comparison
 and matching manager versions:
 <a href="@docs/wonderful-kernel/root-managers/">Root managers</a>.

@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0-beta1",
+  "channel": "beta",
+  "device": "zumapro",
+  "changelog": "First public beta (v1.0.0-beta1) Vanilla (no built-in root) for Google Pixel 9 series (Tensor G4, Linux 6.1.177): ECDSA P-256 signed build_info, boot-only pKVM <-> nVHE toggle, KVM MPAM guest fix, NoMount v23.",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip",
+  "sha256": "e819b2e7d22c34973cb18a5cfb30a8c057501024bfb3186511b91135f9e2568a"
+}

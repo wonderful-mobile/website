@@ -16,19 +16,19 @@
     },
     "sukisu": {
       "name": "SukiSU",
-      "summary": "KernelSU fork with SUSFS built in.",
+      "summary": "KernelSU fork with SUSFS built in (SukiSU-Nova v3.0.0, UAPI v6).",
       "variant": "SukiSU",
       "logo": "assets/logos/sukisu.svg",
-      "manager": "https://github.com/SukiSU-Nova/SukiSU-Nova/releases",
-      "manager_name": "SukiSU manager"
+      "manager": "https://github.com/SukiSU-Nova/SukiSU-Nova/releases/tag/v3.0.0",
+      "manager_name": "SukiSU-Nova manager v3.0.0"
     },
     "bakasu": {
       "name": "BakaSU",
-      "summary": "KernelSU fork with SUSFS built in. Needs the fewest kernel hooks.",
+      "summary": "KernelSU fork with SUSFS built in and minimal kernel hooks (BakaSU v1.0.0, UAPI v7).",
       "variant": "BakaSU",
       "logo": "assets/logos/bakasu.svg",
-      "manager": "https://github.com/Baka-SU/BakaSU/releases",
-      "manager_name": "BakaSU manager"
+      "manager": "https://github.com/Baka-SU/BakaSU/releases/tag/v1.0.0",
+      "manager_name": "BakaSU manager v1.0.0"
     }
   },
   "susfs": {
@@ -36,8 +36,8 @@
     "module": "https://github.com/sidex15/susfs4ksu-module/releases"
   },
   "manager_app": {
-    "url": "https://github.com/wonderful-mobile/wonderful_manager/releases/latest",
-    "name": "Wonderful Kernel Manager (v1.0.0-alpha.4)"
+    "url": "https://github.com/wonderful-mobile/wonderful_manager/releases/tag/v1.0.0-beta1",
+    "name": "Wonderful Kernel Manager (v1.0.0-beta1)"
   },
   "devices": [
     {
@@ -47,14 +47,15 @@
       "soc": "Google Tensor G4",
       "firmware": "Stock Pixel ROM (Android 17 CP4A / Android 16; AOSP may work)",
       "kernel": "Linux 6.1.177 (GKI)",
-      "status": "Experimental",
+      "status": "Beta",
       "image": "assets/devices/zumapro.webp",
       "docs": "wonderful-kernel/google-zumapro/",
       "install_anchor": "#google-pixel-9",
       "repo": "wonderful-mobile/android_kernel_google_zumapro",
-      "browse_url": "https://miyabi.mindhas403.dev/files/",
+      "browse_url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/tag/v1.0.0-beta1",
       "roots": [
-        "ksun"
+        "ksun",
+        "none"
       ],
       "susfs": [
         "ksun"
@@ -62,8 +63,12 @@
       "susfs_bundled": true,
       "files": {
         "KernelSU-Next-SUSFS": {
-          "filename": "Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip",
-          "url": "https://miyabi.mindhas403.dev/files/Wonderful-zumapro-6.1.177-Wonderful+-KSUN-SUSFS-20261218-103af7fd.zip"
+          "filename": "Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip"
+        },
+        "Vanilla": {
+          "filename": "Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip",
+          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip"
         }
       },
       "manager_support": {
@@ -75,7 +80,7 @@
         "Built from Android 17 (CP4A) Linux 6.1.177 Tensor G4 source with upstream GKI improvements",
         "KVM/QEMU vhost (net, vsock, scsi), THP, io_uring, seccomp cache and iDroid/Mali-G715 DVFS optimizations",
         "Boot-only pKVM ↔ nVHE toggle that keeps vendor_boot and dm-verity untouched",
-        "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next + SUSFS + NoMount v23"
+        "Hardware charging bypass/wattage/voltage limits, ODPM rail telemetry and KernelSU-Next v3.4.2 + SUSFS + NoMount v23 (or Vanilla)"
       ],
       "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Patch and flash stock init_boot.img with KernelSU or KernelSU-Next first, flash this AnyKernel3 zip (not as a module), then reboot to bootloader FIRST and restore stock init_boot.img via fastboot flash init_boot init_boot.img.",
       "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
@@ -87,24 +92,97 @@
       "soc": "Samsung Exynos 9810",
       "firmware": "One UI port ROMs only",
       "kernel": "Linux 4.9.337",
-      "status": "Experimental",
+      "status": "Beta",
       "image": "assets/devices/exynos9810.webp",
       "docs": "wonderful-kernel/samsung-exynos9810/",
       "install_anchor": "#samsung-exynos-9810",
       "repo": "wonderful-mobile/android_kernel_samsung_exynos9810",
-      "browse_url": "https://miyabi.mindhas403.dev/files/",
+      "browse_url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/tag/v1.0.0-beta1",
       "roots": [
-        "ksun"
+        "ksun",
+        "none",
+        "sukisu",
+        "bakasu"
+      ],
+      "experimental_roots": [
+        "sukisu",
+        "bakasu"
       ],
       "susfs": [
-        "ksun"
+        "ksun",
+        "sukisu",
+        "bakasu"
       ],
       "susfs_bundled": true,
       "files": {
-        "KernelSU-Next-SUSFS": {
-          "filename": "Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip",
-          "url": "https://miyabi.mindhas403.dev/files/Wonderful-0.2.1-N960F-KernelSU-Next-SUSFS-NoMount-Exp-d372ec04f.zip"
-        }
+        "KernelSU-Next-SUSFS": [
+          {
+            "label": "Note 9 (SM-N960F)",
+            "filename": "Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9+ (SM-G965F)",
+            "filename": "Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9 (SM-G960F)",
+            "filename": "Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+          }
+        ],
+        "Vanilla": [
+          {
+            "label": "Note 9 (SM-N960F)",
+            "filename": "Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9+ (SM-G965F)",
+            "filename": "Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9 (SM-G960F)",
+            "filename": "Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip"
+          }
+        ],
+        "SukiSU-SUSFS": [
+          {
+            "label": "Note 9 (SM-N960F)",
+            "filename": "Wonderful-1.0.0-beta1-N960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9+ (SM-G965F)",
+            "filename": "Wonderful-1.0.0-beta1-G965F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9 (SM-G960F)",
+            "filename": "Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          }
+        ],
+        "BakaSU-SUSFS": [
+          {
+            "label": "Note 9 (SM-N960F)",
+            "filename": "Wonderful-1.0.0-beta1-N960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9+ (SM-G965F)",
+            "filename": "Wonderful-1.0.0-beta1-G965F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          },
+          {
+            "label": "S9 (SM-G960F)",
+            "filename": "Wonderful-1.0.0-beta1-G960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+          }
+        ]
       },
       "manager_support": {
         "level": "full",
@@ -115,9 +193,9 @@
         "Full EL2 KVM virtualization with vhost-net/vsock, THP, BPF JIT, ARMv8.2 LSE atomics and tunable halt_poll",
         "Live per-domain undervolting and FV tables for CPU, GPU, MIF and INT",
         "Hardware charge bypass/limits, Mali-G72 DVFS tuning and selectable Exynos TMU/IPA thermal modes",
-        "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount included"
+        "Samsung Knox hypervisor, DEFEX, PROCA and FIVE disabled; KernelSU-Next + SUSFS + NoMount (Beta) plus Vanilla and Experimental SukiSU / BakaSU"
       ],
-      "notice": "Optimized for One UI port ROMs (prebuilt zip currently targets Galaxy Note 9 SM-N960F / crownlte). Stock One UI and AOSP ROMs may not work or may bootloop. You have been warned. Galaxy S9 / S9+ builds can be compiled from the exynos9810 repository.",
+      "notice": "Optimized for One UI port ROMs (prebuilt zips cover international F models: SM-N960F, SM-G965F, SM-G960F; Korean N models can be compiled with --region kor). Stock One UI and AOSP ROMs may not work or may bootloop. You have been warned.",
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
     },
     {
@@ -173,5 +251,5 @@
       "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing."
     }
   ],
-  "note_no_kernelsu": "Official KernelSU is not built into Linux 4.9 / 5.4 kernels because it dropped non-GKI and GKI 1.0 support. On Pixel 9 (GKI 6.1), you can still patch stock init_boot.img with KernelSU or KernelSU-Next before flashing Wonderful Kernel."
+  "note_no_kernelsu": "Official KernelSU is not built into Linux 4.9 / 5.4 kernels because it dropped non-GKI and GKI 1.0 support. On Pixel 9 (GKI 6.1), Wonderful Kernel uses built-in root (CONFIG_INTEGRATE_MODULES=y), so restore stock init_boot.img after flashing."
 }

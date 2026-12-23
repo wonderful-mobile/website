@@ -11,10 +11,18 @@ Galaxy A23 5G** and other **rooted non-Wonderful kernels** using standard
 superuser access.
 
 <div class="buttons">
-<a class="button accent" href="https://github.com/wonderful-mobile/wonderful_manager/releases/latest" target="_blank" rel="noopener">Download APK (GitHub)</a>
-<a class="button" href="https://miyabi.mindhas403.dev/files/Wonderful_Kernel_Manager_v1.0.0-alpha.4.apk" target="_blank" rel="noopener">Direct mirror (v1.0.0-alpha.4)</a>
+<a class="button accent" href="https://github.com/wonderful-mobile/wonderful_manager/releases/download/v1.0.0-beta1/Wonderful_Kernel_Manager_v1.0.0-beta1.apk" target="_blank" rel="noopener">Download APK (v1.0.0-beta1)</a>
+<a class="button" href="https://github.com/wonderful-mobile/wonderful_manager/releases" target="_blank" rel="noopener">All GitHub Releases</a>
 <a class="button" href="@docs/wonderful-manager/">Manager docs</a>
 <a class="button" href="https://github.com/wonderful-mobile/wonderful_manager" target="_blank" rel="noopener">Source code</a>
+</div>
+
+<div class="notice">
+<strong>Upgrading from earlier alpha builds:</strong> <code>v1.0.0-beta1</code>
+switches to the official Wonderful Mobile release signing key. If you installed
+an earlier debug-signed <code>1.0.0-alpha.*</code> build, uninstall it once
+before installing <code>v1.0.0-beta1</code>. Future releases will upgrade in
+place.
 </div>
 
 <div class="screenshots">

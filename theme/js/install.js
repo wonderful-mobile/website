@@ -121,26 +121,36 @@
 
   function questionRoot() {
     const d = device();
+    const expRoots = d.experimental_roots || [];
     return el("div", { class: "question" },
       el("h2", {}, "Which root manager?"),
       el("p", { class: "help" },
         d.susfs_bundled
-          ? "Current experimental builds for this device include KernelSU-Next with SUSFS and NoMount built in."
+          ? "Rooted builds for this phone bundle SUSFS and NoMount. Not sure? Pick KernelSU-Next, or No root (Vanilla) if you don't need built-in root."
           : "The root manager is built into the kernel. Not sure? Pick KernelSU-Next, or No root if you don't need root."),
       el("div", { class: "choices" },
-        Object.entries(data.roots).map(([id, r]) => choice({
-          selected: state.root === id,
-          image: r.logo ? siteBase + r.logo : siteLogo,
-          disabled: !d.roots.includes(id),
-          title: r.name,
-          badge: r.recommended && d.roots.includes(id) ? "Recommended" : null,
-          text: d.roots.includes(id) ? r.summary : "Not offered as a prebuilt zip for this phone yet.",
-          onclick: () => {
-            state.root = id;
-            state.susfs = d.susfs_bundled ? true : (susfsPossible() ? state.susfs : false);
-            render();
-          },
-        }))),
+        Object.entries(data.roots).map(([id, r]) => {
+          const supported = d.roots.includes(id);
+          const isExp = supported && expRoots.includes(id);
+          const badge = !supported ? null : (isExp ? "Experimental" : (r.recommended ? "Recommended" : null));
+          const badgeClass = isExp ? "badge tag info" : "badge";
+          return choice({
+            selected: state.root === id,
+            image: r.logo ? siteBase + r.logo : siteLogo,
+            disabled: !supported,
+            title: r.name,
+            badge,
+            badgeClass,
+            text: supported
+              ? (isExp ? `${r.summary} Marked experimental on this device.` : r.summary)
+              : "Not offered as a prebuilt zip for this phone yet.",
+            onclick: () => {
+              state.root = id;
+              state.susfs = d.susfs_bundled ? d.susfs.includes(id) : (susfsPossible() ? state.susfs : false);
+              render();
+            },
+          });
+        })),
       data.note_no_kernelsu ? el("p", { class: "help" }, data.note_no_kernelsu) : null,
       nav(state.root !== null));
   }
@@ -164,33 +174,46 @@
   function result() {
     const d = device();
     const r = data.roots[state.root];
-    const hasSusfs = d.susfs_bundled ? true : !!state.susfs;
+    const hasSusfs = d.susfs_bundled ? d.susfs.includes(state.root) : !!state.susfs;
+    const isExp = (d.experimental_roots || []).includes(state.root);
     const variant = r.variant + (hasSusfs ? "-SUSFS" : "");
     const mapped = d.files && d.files[variant];
+    const isMultiModel = Array.isArray(mapped);
     const fallbackFile = `Wonderful-${d.codename}-${variant}.zip`;
-    const file = mapped ? mapped.filename : fallbackFile;
-    const directUrl = mapped
+    const file = !isMultiModel && mapped ? mapped.filename : fallbackFile;
+    const directUrl = !isMultiModel && mapped
       ? mapped.url
-      : (dlBase ? `${dlBase}${d.codename}/${fallbackFile}` : null);
+      : (!isMultiModel && dlBase ? `${dlBase}${d.codename}/${fallbackFile}` : null);
     const browseUrl = d.browse_url || `https://github.com/${d.repo}/releases`;
     const installUrl = docsBase + "wonderful-kernel/install/" + (d.install_anchor || "");
     const mgr = d.manager_support;
+    const channelLabel = isExp ? "Experimental" : (d.status || "Beta");
 
     return el("div", { class: "question" },
       el("h2", {}, "Your download"),
       el("div", { class: "result" },
         el("dl", {},
           el("dt", {}, "Phone"), el("dd", {}, `${d.name} (${d.codename})`),
-          el("dt", {}, "Root"), el("dd", {}, r.name),
-          el("dt", {}, "SUSFS"), el("dd", {}, d.susfs_bundled ? "Yes (bundled with NoMount)" : (hasSusfs ? "Yes" : "No")),
+          el("dt", {}, "Root"), el("dd", {}, isExp ? `${r.name} (Experimental)` : r.name),
+          el("dt", {}, "Channel"), el("dd", {}, channelLabel),
+          el("dt", {}, "SUSFS"), el("dd", {}, hasSusfs ? (d.susfs_bundled ? "Yes (bundled with NoMount)" : "Yes") : "No"),
           el("dt", {}, "Wonderful Manager"), el("dd", {}, mgr ? mgr.label.replace(/^Manager:\s*/, "") : "Root-only"),
-          el("dt", {}, "File"), el("dd", {}, directUrl ? file : "Check releases / build from source")),
-        el("div", { class: "buttons" },
-          directUrl
-            ? el("a", { class: "button accent", href: directUrl, target: "_blank", rel: "noopener" }, "Download flashable zip")
-            : el("a", { class: "button accent", href: browseUrl, target: "_blank", rel: "noopener" }, "Open releases"),
-          directUrl && browseUrl ? el("a", { class: "button", href: browseUrl, target: "_blank", rel: "noopener" }, "All files") : null,
-          el("a", { class: "button", href: `https://github.com/${d.repo}`, target: "_blank", rel: "noopener" }, "Source code"))),
+          !isMultiModel ? [el("dt", {}, "File"), el("dd", {}, directUrl ? file : "Check releases / build from source")] : null),
+        isMultiModel
+          ? el("div", { class: "buttons" },
+              mapped.map((m) => el("a", { class: "button accent", href: m.url, target: "_blank", rel: "noopener" }, `Download ${m.label}`)),
+              browseUrl ? el("a", { class: "button", href: browseUrl, target: "_blank", rel: "noopener" }, "All files") : null,
+              el("a", { class: "button", href: `https://github.com/${d.repo}`, target: "_blank", rel: "noopener" }, "Source code"))
+          : el("div", { class: "buttons" },
+              directUrl
+                ? el("a", { class: "button accent", href: directUrl, target: "_blank", rel: "noopener" }, "Download flashable zip")
+                : el("a", { class: "button accent", href: browseUrl, target: "_blank", rel: "noopener" }, "Open releases"),
+              directUrl && browseUrl ? el("a", { class: "button", href: browseUrl, target: "_blank", rel: "noopener" }, "All files") : null,
+              el("a", { class: "button", href: `https://github.com/${d.repo}`, target: "_blank", rel: "noopener" }, "Source code"))),
+
+      isExp ? el("div", { class: "notice" },
+        el("strong", {}, "Experimental root variant: "),
+        `${r.name} builds for ${d.name} are tagged experimental and tested less than KernelSU-Next. Make sure you install ${r.manager_name || r.name} so kernel and manager UAPI versions match.`) : null,
 
       deviceDetailsCard(d),
 

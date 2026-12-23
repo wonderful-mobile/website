@@ -1,0 +1,8 @@
+{
+  "version": "1.0.0-beta1",
+  "channel": "beta",
+  "device": "star2lte",
+  "changelog": "First public beta (v1.0.0-beta1) for Galaxy S9+ (SM-G965F, Exynos 9810, Linux 4.9.337): ECDSA P-256 signed build_info, EL2 KVM S1PTW fix, KernelSU-Next v3.4.2 + SUSFS v2.4.0 + NoMount v2.3.1, manual slow_avc_audit spoof hook.",
+  "download_url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+  "sha256": "2954b014400204b8802b1f58a075f545c9eba381221801fe2eef105c5d12b23c"
+}
