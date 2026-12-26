@@ -33,6 +33,10 @@ place.
 <img src="../assets/screenshots/overview-exynos.png" alt="Wonderful Kernel Manager on Samsung Galaxy Note 9" loading="lazy">
 <figcaption>Samsung Galaxy Note 9 (Exynos 9810 · Full support)</figcaption>
 </figure>
+<figure>
+<img src="../assets/screenshots/overview-a23xq.png" alt="Wonderful Kernel Manager on Samsung Galaxy A23 5G" loading="lazy">
+<figcaption>Samsung Galaxy A23 5G (Snapdragon 695 · Full support)</figcaption>
+</figure>
 </div>
 
 ## Device support
