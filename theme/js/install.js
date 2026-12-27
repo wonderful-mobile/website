@@ -14,7 +14,7 @@
   // optional download server; empty -> use per-device files/GitHub releases
   const dlBase = (root.dataset.downloads || "").replace(/([^/])$/, "$1/");
 
-  const state = { step: 0, device: null, root: null, susfs: null };
+  const state = { step: 0, device: null, line: null, root: null, susfs: null };
   let data = null;
 
   function el(tag, attrs, ...children) {
@@ -37,14 +37,21 @@
     return /^https?:\/\//.test(path) ? path : siteBase + path;
   }
 
-  const device = () => data.devices.find((d) => d.codename === state.device);
+  const baseDevice = () => data.devices.find((d) => d.codename === state.device);
+  const device = () => {
+    const base = baseDevice();
+    const selected = base?.kernel_lines?.find((line) => line.kernel === state.line);
+    return selected ? { ...base, ...selected } : base;
+  };
   const susfsPossible = () => {
     const d = device();
     return d && !d.susfs_bundled && d.susfs.includes(state.root);
   };
 
   function steps() {
-    const list = ["Device", "Root"];
+    const list = ["Device"];
+    if (baseDevice()?.kernel_lines?.length) list.push("Kernel");
+    list.push("Root");
     if (state.root === null || susfsPossible()) list.push("SUSFS");
     list.push("Download");
     return list;
@@ -104,7 +111,7 @@
           badge: item.manager_support ? item.manager_support.label : item.status,
           text: `${item.models} · ${item.soc} · ${item.firmware}`,
           onclick: () => {
-            if (state.device !== item.codename) { state.root = null; state.susfs = null; }
+            if (state.device !== item.codename) { state.line = null; state.root = null; state.susfs = null; }
             state.device = item.codename;
             if (item.roots.length === 1) {
               state.root = item.roots[0];
@@ -117,6 +124,27 @@
       d && d.notice ? el("div", { class: "notice" }, el("strong", {}, "Note: "), d.notice) : null,
       el("p", { class: "help" }, "Only the phones listed here are supported."),
       nav(state.device !== null));
+  }
+
+  function questionKernel() {
+    const lines = baseDevice().kernel_lines;
+    return el("div", { class: "question" },
+      el("h2", {}, "Which kernel is installed?"),
+      el("p", { class: "help" }, "Check Settings → About phone → Software information → Kernel version. If unavailable, check uname -r in a terminal."),
+      el("div", { class: "notice" }, "Match your installed vendor files. A kernel ZIP alone cannot switch Linux versions."),
+      el("div", { class: "choices" }, lines.map((line) => choice({
+        selected: state.line === line.kernel, title: line.kernel, badge: line.status,
+        text: line.notice,
+        onclick: () => {
+          if (state.line !== line.kernel) {
+            state.line = line.kernel;
+            state.root = null;
+            state.susfs = null;
+          }
+          render();
+        },
+      }))),
+      nav(lines.some((line) => line.kernel === state.line)));
   }
 
   function questionRoot() {
@@ -178,6 +206,11 @@
     const isExp = (d.experimental_roots || []).includes(state.root);
     const variant = r.variant + (hasSusfs ? "-SUSFS" : "");
     const mapped = d.files && d.files[variant];
+    if (d.kernel_lines && !mapped) {
+      return el("div", { class: "question" },
+        el("p", { class: "notice" }, "No matching package is available for this kernel and root variant."),
+        nav(false));
+    }
     const isMultiModel = Array.isArray(mapped);
     const fallbackFile = `Wonderful-${d.codename}-${variant}.zip`;
     const file = !isMultiModel && mapped ? mapped.filename : fallbackFile;
@@ -194,6 +227,7 @@
       el("div", { class: "result" },
         el("dl", {},
           el("dt", {}, "Phone"), el("dd", {}, `${d.name} (${d.codename})`),
+          d.kernel_lines ? [el("dt", {}, "Kernel"), el("dd", {}, d.kernel)] : null,
           el("dt", {}, "Root"), el("dd", {}, isExp ? `${r.name} (Experimental)` : r.name),
           el("dt", {}, "Channel"), el("dd", {}, channelLabel),
           el("dt", {}, "SUSFS"), el("dd", {}, hasSusfs ? (d.susfs_bundled ? "Yes (bundled with NoMount)" : "Yes") : "No"),
@@ -234,7 +268,7 @@
 
   function render() {
     const names = steps();
-    const body = { Device: questionDevice, Root: questionRoot, SUSFS: questionSusfs, Download: result }[stepName()]();
+    const body = { Device: questionDevice, Kernel: questionKernel, Root: questionRoot, SUSFS: questionSusfs, Download: result }[stepName()]();
     root.replaceChildren(
       el("div", { class: "steps" },
         names.map((n, i) => el("span", { class: i === state.step ? "current" : i < state.step ? "done" : "" }, `${i + 1}. ${n}`))),
