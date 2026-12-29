@@ -31,9 +31,7 @@ nav:
 
 extra:
   canonical_base: https://wonderful-mobile.github.io/website/
-  # New guides are also available while the primary docs deployment catches up.
-  guides_url: !ENV [GUIDES_URL, "https://wonderful-mobile.github.io/docs/"]
-  docs_url: !ENV [DOCS_URL, "https://wonderful-mobile-docs.techtransthai.org/"]
+  docs_url: !ENV [DOCS_URL, "https://wonderful-mobile.github.io/docs/"]
   # Optional download server (zips at <download_url><codename>/<file>).
   # Empty = use each device's release/mirror URLs from devices.json.
   download_url: !ENV [DOWNLOAD_URL, ""]

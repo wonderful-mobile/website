@@ -131,15 +131,14 @@
   {%- else %}
   <main class="container content page">
     {#- "@docs/" links point to the documentation site. -#}
-    {% block content %}{{ page.content|replace('href="@docs/', 'href="' ~ config.extra.docs_url)|replace('href="@guides/', 'href="' ~ config.extra.guides_url) }}{% endblock %}
+    {% block content %}{{ page.content|replace('href="@docs/', 'href="' ~ config.extra.docs_url) }}{% endblock %}
   </main>
   {%- endif %}
   {% endblock %}
 
   <footer class="footer">
-    <a href="https://wonderful-mobile.github.io/website/">Website</a> ·
-    <a href="https://wonderful-mobile-docs.techtransthai.org/">Docs</a> ·
-    <a href="https://wonderful-mobile.github.io/docs/">Docs mirror</a>
+    <a href="{{ config.extra.website_url if config.extra.site == 'docs' else config.extra.canonical_base }}">Website</a> ·
+    <a href="{{ config.extra.canonical_base if config.extra.site == 'docs' else config.extra.docs_url }}">Docs</a>
     <div>{{ config.extra.footer }}</div>
   </footer>
   {% block scripts %}{% endblock %}

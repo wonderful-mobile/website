@@ -2,12 +2,11 @@
 
 {% block content %}
 <div class="wizard">
-  {{ page.content|replace('href="@docs/', 'href="' ~ config.extra.docs_url)|replace('href="@guides/', 'href="' ~ config.extra.guides_url) }}
+  {{ page.content|replace('href="@docs/', 'href="' ~ config.extra.docs_url) }}
 
   <div id="wizard"
        data-devices="{{ 'assets/devices.json'|url }}"
        data-base="{{ ''|url }}"
-       data-guides="{{ config.extra.guides_url }}"
        data-docs="{{ config.extra.docs_url }}"
        data-downloads="{{ config.extra.download_url }}"
        data-logo="{{ config.extra.logo }}">
@@ -29,5 +28,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ 'js/install.js'|url }}" defer></script>
+<script src="{{ 'js/install.js'|url }}?v=2" defer></script>
 {% endblock %}

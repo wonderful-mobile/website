@@ -1,6 +1,6 @@
 # Wonderful Mobile Website
 
-[Website](https://wonderful-mobile.github.io/website/) · [Documentation](https://wonderful-mobile-docs.techtransthai.org/) · [Docs mirror](https://wonderful-mobile.github.io/docs/)
+[Website](https://wonderful-mobile.github.io/website/) · [Documentation](https://wonderful-mobile.github.io/docs/)
 
 Pushes to `main` deploy to GitHub Pages via Actions. The existing Woodpecker configuration targets the Caddy host when its integration is active. The Pages workflow sets `SITE_URL` for the project path. Use relative page and asset links so both deployments work. The preferred URLs above are used for canonical links.
 
@@ -33,10 +33,9 @@ With Nix:
 nix-shell --run "mkdocs build --strict"
 ```
 
-Links written as `@docs/...` in pages point to `DOCS_URL`
-(default: `https://wonderful-mobile-docs.techtransthai.org/`).
-
-Use `@guides/` for the newer articles on the docs mirror. Change `GUIDES_URL` once the primary docs host has the same pages. Keep the trailing slash on both URLs.
+All documentation links, including the download wizard, use `DOCS_URL`.
+It defaults to `https://wonderful-mobile.github.io/docs/`. Include the trailing
+slash when overriding it. Use `@docs/...` in page links.
 
 ## Adding a device
 

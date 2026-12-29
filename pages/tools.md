@@ -9,14 +9,14 @@ and live in each kernel repository, so you can build the kernel yourself or
 reuse our work in your own kernel.
 
 <div class="buttons">
-<a class="button accent" href="@guides/tools/building/">Build the kernel</a>
-<a class="button" href="@guides/tools/building/#a23-61">Build A23 6.1</a>
+<a class="button accent" href="@docs/tools/building/">Build the kernel</a>
+<a class="button" href="@docs/tools/building/#a23-61">Build A23 6.1</a>
 <a class="button" href="@docs/tools/porting/">Port to your kernel</a>
 </div>
 
 ## Build tools
 
-For Galaxy A23 5G, choose the branch first. Linux 5.4 uses `./run.sh`. Linux 6.1 Experimental uses `wonderful/build.sh` with Android Clang r522817. The Droidspaces option produces a kernel and modules for validation. See the <a href="@guides/tools/building/#a23-61">6.1 build guide</a> for packaging limits.
+For Galaxy A23 5G, choose the branch first. Linux 5.4 uses `./run.sh`. Linux 6.1 Experimental uses `wonderful/build.sh` with Android Clang r522817. The Droidspaces option produces a kernel and modules for validation. See the <a href="@docs/tools/building/#a23-61">6.1 build guide</a> for packaging limits.
 
 <div class="card-grid">
 <div class="card">

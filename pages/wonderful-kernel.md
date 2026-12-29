@@ -45,7 +45,7 @@ hardware and its **Wonderful Kernel Manager** support level.
 </span>
 </span>
 </a>
-<a class="card device-card" href="@guides/wonderful-kernel/samsung-a23xq/">
+<a class="card device-card" href="@docs/wonderful-kernel/samsung-a23xq/">
 <img src="https://dl.techtransthai.org/wonderful-mobile/devices/a23xq.webp" alt="Samsung Galaxy A23 5G" width="72" height="72" loading="lazy">
 <span>
 <h3>Samsung Galaxy A23 5G</h3>
@@ -90,7 +90,7 @@ separately rather than shipping generic tweaks.
 
 <div class="card">
 <h3>Samsung Galaxy A23 5G (a23xq)</h3>
-<p>The public 0.9.0 ZIPs require the original compatible Linux 5.4 vendor. The 0.9.5 Beta (5.4) and Experimental (6.1) builds use different paired drivers and are in private testing. <a href="@guides/wonderful-kernel/samsung-a23xq/#compatibility">Check your vendor and recovery options</a>.</p>
+<p>The public 0.9.0 ZIPs require the original compatible Linux 5.4 vendor. The 0.9.5 Beta (5.4) and Experimental (6.1) builds use different paired drivers and are in private testing. <a href="@docs/wonderful-kernel/samsung-a23xq/#compatibility">Check your vendor and recovery options</a>.</p>
 <ul class="feature-list">
 <li><strong>Compiler &amp; CPU tuning:</strong> Compiled with Android Clang 12 at <code>-O3</code> with ThinLTO, tuned for Cortex-A55/A78 while keeping Samsung's WALT scheduler and boost settings.</li>
 <li><strong>Memory, networking &amp; NoMount:</strong> Multi-Gen LRU (MGLRU) enabled by default, TCP BBRv3 + <code>fq_codel</code>, ZRAM LZ4/ZSTD with writeback, NoMount v2.3.1 and extra I/O schedulers (Kyber, BFQ, mq-deadline).</li>

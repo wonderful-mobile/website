@@ -7,7 +7,6 @@
 
   const root = document.getElementById("wizard");
   if (!root) return;
-  const guidesBase = root.dataset.guides;
   const docsBase = root.dataset.docs;   // documentation site
   // this website, for assets ("..", "." or "../" -> always ends with "/")
   const siteBase = root.dataset.base.replace(/\/?$/, "/");
@@ -154,9 +153,9 @@
       blocked ? el("div", { class: "notice", role: "status" },
         el("strong", {}, "No compatible public ZIP. "),
         "Keep your current kernel and vendor together. ",
-        el("a", { href: guidesBase + device().docs + "#compatibility" }, "Check compatibility"),
-        " · ", el("a", { href: guidesBase + "troubleshooting/#a23-recovery" }, "Recovery help"),
-        " · ", el("a", { href: guidesBase + "tools/building/#a23-61" }, "Build 6.1 from source")) : null,
+        el("a", { href: docsBase + device().docs + "#compatibility" }, "Check compatibility"),
+        " · ", el("a", { href: docsBase + "troubleshooting/#a23-recovery" }, "Recovery help"),
+        " · ", el("a", { href: docsBase + "tools/building/#a23-61" }, "Build 6.1 from source")) : null,
       nav(lineAllowed()));
   }
 
@@ -231,8 +230,7 @@
       ? mapped.url
       : (!isMultiModel && dlBase ? `${dlBase}${d.codename}/${fallbackFile}` : null);
     const browseUrl = d.browse_url || `https://github.com/${d.repo}/releases`;
-    const deviceDocs = d.kernel_lines ? guidesBase : docsBase;
-    const installUrl = deviceDocs + "wonderful-kernel/install/" + (d.install_anchor || "");
+    const installUrl = docsBase + "wonderful-kernel/install/" + (d.install_anchor || "");
     const mgr = d.manager_support;
     const channelLabel = isExp ? "Experimental" : (d.status || "Beta");
 
@@ -255,7 +253,7 @@
           (isMultiModel ? mapped : [mapped]).map(m => el("p", {},
             m.label ? el("strong", {}, m.label) : null,
             el("code", {}, m.sha256))),
-          el("a", { href: guidesBase + "releases/#checksums" }, "How to verify a file")) : null,
+          el("a", { href: docsBase + "releases/#checksums" }, "How to verify a file")) : null,
         isMultiModel
           ? el("div", { class: "buttons" },
               mapped.map((m) => el("a", { class: "button accent", href: m.url, target: "_blank", rel: "noopener" }, `Download ${m.label}`)),
@@ -276,7 +274,7 @@
 
       el("h3", {}, "Next steps"),
       el("ol", { class: "flash-steps" },
-        el("li", {}, "For a first install follow the ", el("a", { href: installUrl }, `${d.name} install guide`), ". For an update follow the ", el("a", { href: deviceDocs + "wonderful-kernel/upgrade/" }, "upgrade guide"), "."),
+        el("li", {}, "For a first install follow the ", el("a", { href: installUrl }, `${d.name} install guide`), ". For an update follow the ", el("a", { href: docsBase + "wonderful-kernel/upgrade/" }, "upgrade guide"), "."),
         r.manager ? el("li", {}, "Install the ", el("a", { href: r.manager, target: "_blank", rel: "noopener" }, r.manager_name), ".") : null,
         hasSusfs ? el("li", {}, "Install the ", el("a", { href: data.susfs.module, target: "_blank", rel: "noopener" }, "SUSFS module"), ` from the ${r.name} manager.`) : null,
         data.manager_app ? el("li", {}, "Install ", el("a", { href: data.manager_app.url, target: "_blank", rel: "noopener" }, data.manager_app.name),
@@ -285,7 +283,7 @@
       el("div", { class: "notice" },
         el("strong", {}, "Bootloader note: "),
         d.bootloader_note || "Unlocking the bootloader wipes your phone. Keep a backup of your stock boot image."),
-      el("p", {}, "Full device documentation: ", el("a", { href: deviceDocs + d.docs }, d.name), "."),
+      el("p", {}, "Full device documentation: ", el("a", { href: docsBase + d.docs }, d.name), "."),
       nav(true));
   }
 
