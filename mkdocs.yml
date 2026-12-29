@@ -7,6 +7,7 @@
 # to preview against a local docs server (e.g. http://127.0.0.1:8000/).
 
 site_name: Wonderful Mobile
+site_url: !ENV [SITE_URL, "https://wonderful-mobile.techtransthai.org/"]
 site_description: Custom kernels for Android phones, Wonderful Kernel Manager, and the build tools and patches behind them.
 site_author: Wonderful Mobile Project
 repo_url: https://github.com/wonderful-mobile/website
@@ -29,6 +30,9 @@ nav:
   - Our Team: team.md
 
 extra:
+  canonical_base: https://wonderful-mobile.github.io/website/
+  # New guides are also available while the primary docs deployment catches up.
+  guides_url: !ENV [GUIDES_URL, "https://wonderful-mobile.github.io/docs/"]
   docs_url: !ENV [DOCS_URL, "https://wonderful-mobile-docs.techtransthai.org/"]
   # Optional download server (zips at <download_url><codename>/<file>).
   # Empty = use each device's release/mirror URLs from devices.json.
@@ -44,6 +48,8 @@ extra:
       url: download/
     - title: Tools and Patches
       url: tools/
+    - title: Team
+      url: team/
   footer: Wonderful Mobile is a TechTransThai project. Content licensed under CC BY-SA 4.0.
 
 markdown_extensions:

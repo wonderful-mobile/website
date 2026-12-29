@@ -16,6 +16,21 @@ protocol, and also works on other **rooted or Shizuku-enabled Android devices**.
 <a class="button" href="https://github.com/wonderful-mobile/wonderful_manager" target="_blank" rel="noopener">Source code</a>
 </div>
 
+<details><summary>APK verification · 2026-12-23 UTC</summary><p>SHA-256 <code>65f63cb2d461d7384c00a5ce673d57ab691aa75b6a819a48b143bbc05227e606</code></p></details>
+
+The public APK is **beta1**. <a href="@guides/wonderful-manager/#beta2">Beta2 testing</a> adds a dedicated **Benchmarks & FPS** page and shows memory stalls and MGLRU status under **Monitor & RAM Cleaner**.
+
+## What access do I need?
+
+| Access | Available where supported |
+|---|---|
+| Read only | Public device information and basic telemetry |
+| Shizuku via ADB | Android logs, process actions and display settings |
+| Shizuku with root | Kernel tuning, charging controls and diagnostics |
+| Direct root | Root controls and the AnyKernel3 flasher |
+
+On A23 5G, beta2’s **Bypass Soft** changes how Manager adjusts performance profiles. Samsung and Qualcomm cooling remain active. Charge suspension alone cannot confirm electrical isolation. Use <a href="@guides/wonderful-kernel/samsung-a23xq/#smart">TWRP for a Smart migration</a>.
+
 <div class="notice">
 <strong>Upgrading from earlier alpha builds:</strong> <code>v1.0.0-beta1</code>
 switches to the official Wonderful Mobile release signing key. If you installed

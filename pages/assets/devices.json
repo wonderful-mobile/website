@@ -64,11 +64,13 @@
       "files": {
         "KernelSU-Next-SUSFS": {
           "filename": "Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-KSUN-SUSFS-e7ae52bd.zip",
+          "sha256": "ffc2ef05da55376917e257f019775d5748d32049760c4dbcf04062b90be641de"
         },
         "Vanilla": {
           "filename": "Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_google_zumapro/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-zumapro-Vanilla-e7ae52bd.zip",
+          "sha256": "e819b2e7d22c34973cb18a5cfb30a8c057501024bfb3186511b91135f9e2568a"
         }
       },
       "manager_support": {
@@ -84,7 +86,9 @@
       ],
       "notice": "Optimized for stock Google Pixel ROM (custom AOSP ROMs may work, but are not guaranteed). Patch and flash stock init_boot.img with KernelSU or KernelSU-Next first, flash this AnyKernel3 zip (not as a module), then reboot to bootloader FIRST and restore stock init_boot.img via fastboot flash init_boot init_boot.img.",
       "root_note": "Pixel 9 builds use built-in KernelSU-Next rather than external LKM modules so stock vendor_dlkm and dm-verity stay untouched. Restore stock init_boot.img after flashing, or pick No root (Vanilla) if you prefer APatch.",
-      "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled."
+      "bootloader_note": "Unlocking the bootloader wipes your phone. Keep a copy of your stock init_boot.img from Google's factory image and keep dm-verity enabled.",
+      "release": "v1.0.0-beta1",
+      "published": "2026-12-23"
     },
     {
       "codename": "exynos9810",
@@ -120,68 +124,80 @@
           {
             "label": "Note 9 (SM-N960F)",
             "filename": "Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "d7594462b1c9b66a670f39742e4a8e5d076ac1652c3b5be6bc602238ad44addd"
           },
           {
             "label": "S9+ (SM-G965F)",
             "filename": "Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "2954b014400204b8802b1f58a075f545c9eba381221801fe2eef105c5d12b23c"
           },
           {
             "label": "S9 (SM-G960F)",
             "filename": "Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-KernelSU-Next-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "889baf2a9f635143d132f963474d7abe6881603d7fdec4e71c6efbf6a19e86a6"
           }
         ],
         "Vanilla": [
           {
             "label": "Note 9 (SM-N960F)",
             "filename": "Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-Vanilla-c4b8fc93b785.zip",
+            "sha256": "35fd635512e8edafdb9144c825eac2f30b45bbbb5a4ebe5053ee2fdded6ae885"
           },
           {
             "label": "S9+ (SM-G965F)",
             "filename": "Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-Vanilla-c4b8fc93b785.zip",
+            "sha256": "ced2581409ecab6ccc1a4fc055fdbc40ecf0cc72ef425d4d90526d2c41212169"
           },
           {
             "label": "S9 (SM-G960F)",
             "filename": "Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-Vanilla-c4b8fc93b785.zip",
+            "sha256": "ff666921041af67df1c572445e6807742f2b24ffb68b46741f30768f4149d292"
           }
         ],
         "SukiSU-SUSFS": [
           {
             "label": "Note 9 (SM-N960F)",
             "filename": "Wonderful-1.0.0-beta1-N960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "2990bb4d2a3a2a46256b758e52edf7eabc0418aba485b55f80a27ce7c1ae20bb"
           },
           {
             "label": "S9+ (SM-G965F)",
             "filename": "Wonderful-1.0.0-beta1-G965F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "faba736dc5d9604fad715afa52c67e70e66c46a7d7cf36964b54cc32e462d17f"
           },
           {
             "label": "S9 (SM-G960F)",
             "filename": "Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-SukiSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "01a9a0a33d2744872182eb82cfc3d59f5079467ac9bc8316f82430065046d317"
           }
         ],
         "BakaSU-SUSFS": [
           {
             "label": "Note 9 (SM-N960F)",
             "filename": "Wonderful-1.0.0-beta1-N960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-N960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "99b08d99e5fa26293f2f9f64f90d58555a906cddd7540e982f1959b9e8da17a5"
           },
           {
             "label": "S9+ (SM-G965F)",
             "filename": "Wonderful-1.0.0-beta1-G965F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G965F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "fd18f32038c8d3e94ed61318ee40534f7ef43486903bfacd1b6c9f633330ada5"
           },
           {
             "label": "S9 (SM-G960F)",
             "filename": "Wonderful-1.0.0-beta1-G960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
-            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip"
+            "url": "https://github.com/wonderful-mobile/android_kernel_samsung_exynos9810/releases/download/v1.0.0-beta1/Wonderful-1.0.0-beta1-G960F-BakaSU-SUSFS-NoMount-c4b8fc93b785.zip",
+            "sha256": "78bf6aa88ccd5de24dff90e418aff80bc2dc1a75ecb9f76035a020ec231bf028"
           }
         ]
       },
@@ -198,14 +214,16 @@
       ],
       "notice": "Optimized for One UI port ROMs (prebuilt zips cover international F models: SM-N960F, SM-G965F, SM-G960F; Korean N models can be compiled with --region kor). Stock One UI and AOSP ROMs may not work or may bootloop. You have been warned.",
       "root_note": "Official KernelSU dropped non-GKI (Linux 4.9) support, so Exynos 9810 ships built-in KernelSU-Next (recommended) and experimental SukiSU / BakaSU builds instead.",
-      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing."
+      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot partition in TWRP before flashing.",
+      "release": "v1.0.0-beta1",
+      "published": "2026-12-23"
     },
     {
       "codename": "a23xq",
       "name": "Samsung Galaxy A23 5G",
       "models": "SM-A236B, SM-A236E",
       "soc": "Snapdragon 695",
-      "firmware": "One UI 6, GSIs, One UI ports",
+      "firmware": "Android 14 · stock One UI 6 vendor",
       "kernel": "Linux 5.4.254 (QGKI)",
       "status": "Beta",
       "image": "https://dl.techtransthai.org/wonderful-mobile/devices/a23xq.webp",
@@ -231,31 +249,38 @@
       "files": {
         "Vanilla": {
           "filename": "Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-Vanilla-0b6a43341cda.zip",
+          "sha256": "abb94fafd9f724da3d82903eac4ca25751689b76bf03b3390c7390c99fb4fe14"
         },
         "KernelSU-Next": {
           "filename": "Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-0b6a43341cda.zip",
+          "sha256": "04109f6983dde790b159f5814bc895342a4991a973c0e78af9b9b26a7785ad0d"
         },
         "KernelSU-Next-SUSFS": {
           "filename": "Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-KernelSU-Next-SUSFS-0b6a43341cda.zip",
+          "sha256": "e79066f6117d24ba93feba7326399df6e8544758e9f050d6af109ecd1f88c997"
         },
         "SukiSU": {
           "filename": "Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-0b6a43341cda.zip",
+          "sha256": "fb6ac1c05435a813fbb4fdf0adf335400fd11f59b11a3ad1a914a959cde19afd"
         },
         "SukiSU-SUSFS": {
           "filename": "Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-SukiSU-SUSFS-0b6a43341cda.zip",
+          "sha256": "1fe8bce55cdbe74a516e1d21c7edaa2fb8153d6aa486d15a8088f7dd6a506b27"
         },
         "BakaSU": {
           "filename": "Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-0b6a43341cda.zip",
+          "sha256": "1897b5b507270d1501cf5d485f40f3ac3347975d089c247bb033ba774d713bd0"
         },
         "BakaSU-SUSFS": {
           "filename": "Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip",
-          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip"
+          "url": "https://github.com/wonderful-mobile/android_kernel_samsung_a23xq/releases/download/v0.9.0/Wonderful-0.9.0-a23xq-BakaSU-SUSFS-0b6a43341cda.zip",
+          "sha256": "3bc2e55b81c9fa481906ad6afa32649ac5186c0bdd83b23daacd5c492d55bc5f"
         }
       },
       "manager_support": {
@@ -271,7 +296,29 @@
       ],
       "notice": "Made for stock One UI, GSIs and One UI ports. Do not use it on device-specific AOSP ROMs such as LineageOS: they will not boot.",
       "root_note": "Official KernelSU dropped GKI 1.0 (Linux 5.4) support, so Galaxy A23 5G ships built-in KernelSU-Next (recommended) and experimental SukiSU / BakaSU builds instead.",
-      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing."
+      "bootloader_note": "Unlocking the bootloader wipes your phone and trips Samsung Knox permanently. Back up your stock boot image in TWRP or OrangeFox before flashing.",
+      "release": "v0.9.0",
+      "published": "2026-12-23",
+      "kernel_lines": [
+        {
+          "kernel": "Linux 5.4.254 · original vendor",
+          "status": "0.9.0 Beta",
+          "notice": "SM-A236B or SM-A236E on the original Android 14 One UI 6 vendor, including compatible GSIs and One UI ports.",
+          "available": true
+        },
+        {
+          "kernel": "Linux 6.1.145",
+          "status": "Experimental",
+          "notice": "Private 0.9.5 test builds only. The public 5.4 ZIPs cannot update this vendor stack.",
+          "available": false
+        },
+        {
+          "kernel": "Rebuilt 5.4 vendor or unsure",
+          "status": "Check first",
+          "notice": "This includes 0.9.5 Beta test pairs, custom vendor images and other Linux versions. Keep the original matched partition set.",
+          "available": false
+        }
+      ]
     }
   ]
 }

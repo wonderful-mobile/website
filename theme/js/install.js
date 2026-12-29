@@ -7,6 +7,7 @@
 
   const root = document.getElementById("wizard");
   if (!root) return;
+  const guidesBase = root.dataset.guides;
   const docsBase = root.dataset.docs;   // documentation site
   // this website, for assets ("..", "." or "../" -> always ends with "/")
   const siteBase = root.dataset.base.replace(/\/?$/, "/");
@@ -37,12 +38,9 @@
     return /^https?:\/\//.test(path) ? path : siteBase + path;
   }
 
-  const baseDevice = () => data.devices.find((d) => d.codename === state.device);
-  const device = () => {
-    const base = baseDevice();
-    const selected = base?.kernel_lines?.find((line) => line.kernel === state.line);
-    return selected ? { ...base, ...selected } : base;
-  };
+  const device = () => data.devices.find((d) => d.codename === state.device);
+  const selectedLine = () => device()?.kernel_lines?.find(line => line.kernel === state.line);
+  const lineAllowed = () => !device()?.kernel_lines || selectedLine()?.available === true;
   const susfsPossible = () => {
     const d = device();
     return d && !d.susfs_bundled && d.susfs.includes(state.root);
@@ -50,7 +48,10 @@
 
   function steps() {
     const list = ["Device"];
-    if (baseDevice()?.kernel_lines?.length) list.push("Kernel");
+    if (device()?.kernel_lines?.length) {
+      list.push("Kernel");
+      if (selectedLine() && !lineAllowed()) return list;
+    }
     list.push("Root");
     if (state.root === null || susfsPossible()) list.push("SUSFS");
     list.push("Download");
@@ -64,11 +65,16 @@
   function go(delta) {
     state.step = Math.max(0, Math.min(steps().length - 1, state.step + delta));
     render();
+    const heading = root.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
     root.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function choice({ selected, disabled, image, title, badge, badgeClass, text, onclick }) {
-    return el("button", { class: "choice" + (selected ? " selected" : ""), type: "button", disabled, onclick },
+    return el("button", { class: "choice" + (selected ? " selected" : ""), type: "button", "aria-pressed": String(selected), disabled, onclick },
       image ? el("img", { src: image, alt: "", width: 48, height: 48, loading: "lazy" }) : null,
       el("span", {},
         el("strong", {}, title, badge ? el("span", { class: badgeClass || "badge" }, badge) : null),
@@ -127,11 +133,12 @@
   }
 
   function questionKernel() {
-    const lines = baseDevice().kernel_lines;
+    const lines = device().kernel_lines;
+    const blocked = selectedLine() && !lineAllowed();
     return el("div", { class: "question" },
       el("h2", {}, "Which kernel is installed?"),
       el("p", { class: "help" }, "Check Settings → About phone → Software information → Kernel version. If unavailable, check uname -r in a terminal."),
-      el("div", { class: "notice" }, "Match your installed vendor files. A kernel ZIP alone cannot switch Linux versions."),
+      el("div", { class: "notice" }, "One UI 6.1 can run on Linux 5.4. Check your vendor history too. A kernel-only ZIP cannot switch Linux versions."),
       el("div", { class: "choices" }, lines.map((line) => choice({
         selected: state.line === line.kernel, title: line.kernel, badge: line.status,
         text: line.notice,
@@ -144,7 +151,13 @@
           render();
         },
       }))),
-      nav(lines.some((line) => line.kernel === state.line)));
+      blocked ? el("div", { class: "notice", role: "status" },
+        el("strong", {}, "No compatible public ZIP. "),
+        "Keep your current kernel and vendor together. ",
+        el("a", { href: guidesBase + device().docs + "#compatibility" }, "Check compatibility"),
+        " · ", el("a", { href: guidesBase + "troubleshooting/#a23-recovery" }, "Recovery help"),
+        " · ", el("a", { href: guidesBase + "tools/building/#a23-61" }, "Build 6.1 from source")) : null,
+      nav(lineAllowed()));
   }
 
   function questionRoot() {
@@ -206,7 +219,7 @@
     const isExp = (d.experimental_roots || []).includes(state.root);
     const variant = r.variant + (hasSusfs ? "-SUSFS" : "");
     const mapped = d.files && d.files[variant];
-    if (d.kernel_lines && !mapped) {
+    if (!lineAllowed() || (d.kernel_lines && !mapped)) {
       return el("div", { class: "question" },
         el("p", { class: "notice" }, "No matching package is available for this kernel and root variant."),
         nav(false));
@@ -218,7 +231,8 @@
       ? mapped.url
       : (!isMultiModel && dlBase ? `${dlBase}${d.codename}/${fallbackFile}` : null);
     const browseUrl = d.browse_url || `https://github.com/${d.repo}/releases`;
-    const installUrl = docsBase + "wonderful-kernel/install/" + (d.install_anchor || "");
+    const deviceDocs = d.kernel_lines ? guidesBase : docsBase;
+    const installUrl = deviceDocs + "wonderful-kernel/install/" + (d.install_anchor || "");
     const mgr = d.manager_support;
     const channelLabel = isExp ? "Experimental" : (d.status || "Beta");
 
@@ -227,12 +241,21 @@
       el("div", { class: "result" },
         el("dl", {},
           el("dt", {}, "Phone"), el("dd", {}, `${d.name} (${d.codename})`),
-          d.kernel_lines ? [el("dt", {}, "Kernel"), el("dd", {}, d.kernel)] : null,
+          el("dt", {}, "Kernel"), el("dd", {}, d.kernel),
+          el("dt", {}, "Firmware"), el("dd", {}, d.firmware),
+          el("dt", {}, "Release"), el("dd", {}, d.release + " · " + d.published + " UTC"),
+          el("dt", {}, "Package"), el("dd", {}, "AnyKernel3 · kernel only"),
           el("dt", {}, "Root"), el("dd", {}, isExp ? `${r.name} (Experimental)` : r.name),
           el("dt", {}, "Channel"), el("dd", {}, channelLabel),
           el("dt", {}, "SUSFS"), el("dd", {}, hasSusfs ? (d.susfs_bundled ? "Yes (bundled with NoMount)" : "Yes") : "No"),
           el("dt", {}, "Wonderful Manager"), el("dd", {}, mgr ? mgr.label.replace(/^Manager:\s*/, "") : "Root-only"),
           !isMultiModel ? [el("dt", {}, "File"), el("dd", {}, directUrl ? file : "Check releases / build from source")] : null),
+        mapped ? el("details", {},
+          el("summary", {}, "Verify SHA-256"),
+          (isMultiModel ? mapped : [mapped]).map(m => el("p", {},
+            m.label ? el("strong", {}, m.label) : null,
+            el("code", {}, m.sha256))),
+          el("a", { href: guidesBase + "releases/#checksums" }, "How to verify a file")) : null,
         isMultiModel
           ? el("div", { class: "buttons" },
               mapped.map((m) => el("a", { class: "button accent", href: m.url, target: "_blank", rel: "noopener" }, `Download ${m.label}`)),
@@ -253,7 +276,7 @@
 
       el("h3", {}, "Next steps"),
       el("ol", { class: "flash-steps" },
-        el("li", {}, "First time: follow the ", el("a", { href: installUrl }, `${d.name} install guide`), ". Already on Wonderful Kernel: follow the ", el("a", { href: docsBase + "wonderful-kernel/upgrade/" }, "upgrade guide"), "."),
+        el("li", {}, "For a first install follow the ", el("a", { href: installUrl }, `${d.name} install guide`), ". For an update follow the ", el("a", { href: deviceDocs + "wonderful-kernel/upgrade/" }, "upgrade guide"), "."),
         r.manager ? el("li", {}, "Install the ", el("a", { href: r.manager, target: "_blank", rel: "noopener" }, r.manager_name), ".") : null,
         hasSusfs ? el("li", {}, "Install the ", el("a", { href: data.susfs.module, target: "_blank", rel: "noopener" }, "SUSFS module"), ` from the ${r.name} manager.`) : null,
         data.manager_app ? el("li", {}, "Install ", el("a", { href: data.manager_app.url, target: "_blank", rel: "noopener" }, data.manager_app.name),
@@ -262,7 +285,7 @@
       el("div", { class: "notice" },
         el("strong", {}, "Bootloader note: "),
         d.bootloader_note || "Unlocking the bootloader wipes your phone. Keep a backup of your stock boot image."),
-      el("p", {}, "Full device documentation: ", el("a", { href: docsBase + d.docs }, d.name), "."),
+      el("p", {}, "Full device documentation: ", el("a", { href: deviceDocs + d.docs }, d.name), "."),
       nav(true));
   }
 
@@ -273,11 +296,19 @@
       el("div", { class: "steps" },
         names.map((n, i) => el("span", { class: i === state.step ? "current" : i < state.step ? "done" : "" }, `${i + 1}. ${n}`))),
       body);
+    if (stepName() !== "Download") {
+      const selected = root.querySelector('.choice[aria-pressed="true"]');
+      selected?.focus({ preventScroll: true });
+    }
   }
 
-  fetch(root.dataset.devices)
+  fetch(root.dataset.devices, { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then((json) => {
+      // An old cached catalog did not distinguish A23 vendor stacks.
+      if (json.devices.some(d => d.codename === "a23xq" && !d.kernel_lines?.length)) {
+        throw new Error("Outdated A23 catalog");
+      }
       data = json;
       if (data.devices.length === 1) state.device = data.devices[0].codename;
       render();
